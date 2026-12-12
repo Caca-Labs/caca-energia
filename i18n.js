@@ -104,7 +104,7 @@ const TRANSLATIONS = {
 
         "step1.label": "1. Select the package:",
         "step1.pkg65": "1 send ≈65K ⚡",
-        "step1.pkg131": "2 send ≈131K ⚡",
+        "step1.pkg131": "2 sends ≈131K ⚡",
         "step1.price_3": "3 TRX (15 min)",
         "step1.price_6": "6 TRX (15 min)",
 
