@@ -11,10 +11,10 @@ const TRANSLATIONS = {
         "header.subtitle": "Envía el monto exacto, luego notifica el pago.<br>La energía se envía a tu wallet.",
 
         "step1.label": "1. Selecciona el paquete:",
-        "step1.pkg65": "65K ENERGY → 15 min",
-        "step1.pkg131": "131K ENERGY → 15 min",
-        "step1.price_3": "(3 TRX)",
-        "step1.price_6": "(6 TRX)",
+        "step1.pkg65": "1 envío ≈65K ⚡",
+        "step1.pkg131": "2 envíos ≈131K ⚡",
+        "step1.price_3": "3 TRX (15 min)",
+        "step1.price_6": "6 TRX (15 min)",
 
         "step2.label": "2. Envía {price} a esta dirección:",
         "step2.deposit_label": "DIRECCIÓN DE DEPÓSITO",
@@ -103,10 +103,10 @@ const TRANSLATIONS = {
         "header.subtitle": "Send the exact amount, then notify the payment.<br>Energy is sent to your wallet.",
 
         "step1.label": "1. Select the package:",
-        "step1.pkg65": "65K ENERGY → 15 min",
-        "step1.pkg131": "131K ENERGY → 15 min",
-        "step1.price_3": "(3 TRX)",
-        "step1.price_6": "(6 TRX)",
+        "step1.pkg65": "1 send ≈65K ⚡",
+        "step1.pkg131": "2 send ≈131K ⚡",
+        "step1.price_3": "3 TRX (15 min)",
+        "step1.price_6": "6 TRX (15 min)",
 
         "step2.label": "2. Send {price} to this address:",
         "step2.deposit_label": "DEPOSIT ADDRESS",
