@@ -842,7 +842,41 @@ body {
     .lang-switch button { padding: 6px 10px; }
 }
 
-/* MODAL VENDER ENERGÍA */
+}
+
+/* ============================================================
+   BOTÓN VENDER ENERGÍA (card)
+   ============================================================ */
+.btn-vender {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 14px;
+    background: rgba(57, 255, 20, 0.12);
+    color: var(--toxic-green);
+    border: 1px solid var(--toxic-green);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+}
+.btn-vender:hover {
+    background: rgba(57, 255, 20, 0.25);
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.55);
+    color: #fff;
+}
+
+/* ============================================================
+   MODAL VENDER ENERGÍA
+   ============================================================ */
 #modal-compra .modal-compra-custom {
     position: relative;
     background-color: #050505;
@@ -864,6 +898,7 @@ body {
     overflow: hidden;
 }
 
+/* Degradado oscuro a la izquierda para leer el texto sin pisar la imagen */
 #modal-compra .modal-compra-custom::before {
     content: "";
     position: absolute;
@@ -956,7 +991,9 @@ body {
     color: #fff;
 }
 
-/* MODAL VENDER responsivo*/
+/* ============================================================
+   RESPONSIVE MODAL VENDER
+   ============================================================ */
 @media (max-width: 900px) {
     #modal-compra .modal-compra-custom {
         width: 100%;
