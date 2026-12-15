@@ -4,6 +4,26 @@ let selectedEnergy = 65000;
 let selectedPrice = 3.0;
 let formToken = null;
 
+async function fetchSrRanking() {
+    try {
+        const res = await fetch(
+            'https://apilist.tronscanapi.com/api/pagewitness?witnesstype=0&limit=500&sort=1&sortField=votes',
+            { headers: { 'Accept': 'application/json' } }
+        );
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const json = await res.json();
+        const sr = (json.data || []).find(
+            w => w.address === 'TWVVi4x2QNhRJyhqa7qrwM4aSXnXoUDDwY'
+        );
+
+        return sr && sr.ranking != null ? sr.ranking : null;
+    } catch (e) {
+        console.warn('No se pudo obtener el ranking del SR:', e);
+        return null;
+    }
+}
+
 async function fetchStock() {
     const panel = document.getElementById('avail-panel');
     const valEl = document.getElementById('avail-value');
