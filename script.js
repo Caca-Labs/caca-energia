@@ -100,6 +100,24 @@ function openModal(type) {
             .then(d => { if (d.ok) formToken = d.token; })
             .catch(() => {});
     }
+
+    if (type === 'sr') {
+        const wrapper = document.getElementById('sr-ranking');
+        const valueEl = document.getElementById('sr-ranking-value');
+
+        if (!wrapper || !valueEl) return;
+
+        wrapper.hidden = false;
+        valueEl.textContent = '…';
+
+        fetchSrRanking().then(rank => {
+            if (rank !== null) {
+                valueEl.textContent = '#' + rank;
+            } else {
+                wrapper.hidden = true;
+            }
+        });
+    }
 }
 
 function closeModal(type) {
