@@ -75,6 +75,7 @@
                 <button class="btn-sr" onclick="openModal('sr')" data-i18n="btn.sr">
                     Super Representante
                 </button>
+<button class="btn-vender" onclick="openModal('compra')">⚡ Vender energía</button>		
             </div>
 
         </div>
@@ -176,6 +177,11 @@
                 <h2 class="sr-title" data-i18n="sr.title">¡HORA DE VOTAR!</h2>
                 <p class="sr-subtitle" data-i18n-html="sr.subtitle">Vota por <strong>BRUTUS</strong> como Super Representante.</p>
 
+<div class="sr-position" id="sr-ranking" hidden>
+    <span>Posición actual:</span>
+    <strong id="sr-ranking-value">…</strong>
+</div><div><br></div>
+
                 <ul class="sr-instructions">
                     <li data-i18n-html="sr.li1">Abrí <strong>TronScan.org</strong> y conecta tu billetera.</li>
                     <li data-i18n-html="sr.li2">Stakea TRX para obtener <strong>TP (Tron Power)</strong>.</li>
@@ -218,7 +224,55 @@
         </div>
     </div>
 
+<div class="modal-overlay" id="modal-compra">
+    <div class="modal modal-compra-custom">
+        <button class="modal-close" onclick="closeModal('compra')">✕</button>
+
+        <div class="compra-content">
+            <h2 class="compra-title">VENDÉ TU ENERGÍA</h2>
+
+            <div class="compra-sub">
+                <p>Pagamos <strong>15.0 sun</strong> por unidad de energía.<br>
+                Mínimo para operar: <strong>200.000</strong>.<br>
+                Si tenés más, <strong>te compramos toda la energía que puedas delegar</strong>.<br>
+                Pago calculado por <strong>30 minutos</strong> de uso.</p>
+
+                <p class="compra-como"><strong>Cómo funciona:</strong><br>
+                - Poné tu wallet TRON.<br>
+                - Analizamos cuánta energía podés delegar.<br>
+                - Te decimos cuánto te pagamos por toda tu energía.<br>
+                - Delegás la energía a nuestra wallet y tocás <strong>Ya realicé la delegación</strong>.</p>
+
+                <p class="compra-nota">Tenés <strong>10 minutos</strong> para completar toda la operación.<br>
+                <strong>Importante:</strong> cada wallet puede vender una vez cada 24h.<br>
+                El pago se envía a la misma wallet que pusiste.</p>
+            </div>
+
+            <a href="https://t.me/tronenergyp2p_bot" target="_blank" class="btn-abrir-bot">
+                🤖 Abrir Bot
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<script>
+  function openCompraModal() {
+    var m = document.getElementById("modal-compra");
+    if (m) m.style.display = "flex";
+  }
+  function closeCompraModal() {
+    var m = document.getElementById("modal-compra");
+    if (m) m.style.display = "none";
+  }
+  document.getElementById("modal-compra").addEventListener("click", function (e) {
+    if (e.target === this) closeCompraModal();
+  });
+</script>
+
     <script src="i18n.js"></script>
     <script src="script.js"></script>
+
+
 </body>
 </html>
