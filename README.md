@@ -1,3 +1,7 @@
+---
+permalink: /whitepaper/
+---
+
 # Índice
 
 1. [Resumen ejecutivo](#1-resumen-ejecutivo)
