@@ -65,20 +65,15 @@
                 NOTIFICAR PAGO
             </button>
 
-            <div class="button-group">
-                <button class="btn-bot" onclick="openModal('bot')" data-i18n="btn.bot">
-                    🤖 Bot
-                </button>
-                <button class="btn-info" onclick="openModal('info')" data-i18n="btn.info">
-                    ¿Qué es CACA-ENERGIA?
-                </button>
-                <button class="btn-sr" onclick="openModal('sr')" data-i18n="btn.sr">
-                    Super Representante
-                </button>
-<button class="btn-vender" onclick="openModal('compra')">⚡ Vender energía</button>		
-            </div>
+<div class="button-group">
+    <button class="btn-bot" onclick="openModal('bot')" data-i18n="btn.bot">🤖 Bot</button>
+    <button class="btn-info" onclick="openModal('info')" data-i18n="btn.info">¿Qué es CACA-ENERGIA?</button>
+    <button class="btn-vender" onclick="openModal('compra')">⚡ Vender energía</button>
+    <button class="btn-red" id="openWalletModal">🔥 TRONSCHOOL WALLET</button>
+    <button class="btn-sr" onclick="openModal('sr')" data-i18n="btn.sr">Super Representante</button>
+</div>
 
-        </div>
+
     </div>
 
     <a href="https://t.me/Cvg_1995" target="_blank" class="btn-sos-floating" title="Soporte 24/7">
@@ -255,6 +250,37 @@
     </div>
 </div>
 
+<div id="walletModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-left">
+      <span class="modal-badge">TRONSCHOOL WALLET</span>
+      
+      <h2 class="modal-title-big">
+        TRONSCHOOL<br>
+        <span class="accent">WALLET</span>
+      </h2>
+      
+      <p class="modal-favorite">
+        Es nuestra favorita para la <strong>red TRON</strong>.
+      </p>
+
+      <p class="modal-desc">
+        Puro estilo cypherpunk y <strong>caca energía</strong> al máximo.
+      </p>
+
+      <p class="modal-desc">
+        Mové TRON rápido, seguro y sin intermediarios.<br>
+        Hecha para los que no piden permiso.
+      </p>
+
+      <a href="https://github.com/Schoolonchain/tron-school-wallet/releases/tag/v0.9" download class="btn-download">
+        DESCARGAR APK
+      </a>
+    </div>
+
+    <button class="modal-close" id="closeWalletModal">&times;</button>
+  </div>
+</div>
 
 <script>
   function openCompraModal() {
@@ -268,11 +294,21 @@
   document.getElementById("modal-compra").addEventListener("click", function (e) {
     if (e.target === this) closeCompraModal();
   });
+
+
+  const modal = document.getElementById('walletModal');
+  const openBtn = document.getElementById('openWalletModal');
+  const closeBtn = document.getElementById('closeWalletModal');
+
+  openBtn.addEventListener('click', () => modal.classList.add('active'));
+  closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+
 </script>
 
     <script src="i18n.js"></script>
     <script src="script.js"></script>
-
-
 </body>
 </html>
