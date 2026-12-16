@@ -1,3 +1,19 @@
+# Índice
+
+1. [Resumen ejecutivo](#1-resumen-ejecutivo)
+2. [Filosofía y principios de arquitectura](#2-filosofía-y-principios-de-arquitectura)
+3. [Arquitectura general del sistema](#3-arquitectura-general-del-sistema)
+4. [Construcción modular](#4-construcción-modular)
+5. [Flujo operativo y procesamiento de pedidos](#5-flujo-operativo-y-procesamiento-de-pedidos)
+6. [Gestión de energía en TRON](#6-gestión-de-energía-en-tron)
+7. [Infraestructura y seguridad](#7-infraestructura-y-seguridad)
+8. [Tecnologías utilizadas](#8-tecnologías-utilizadas)
+9. [Capacidad operativa, escalabilidad y evolución](#9-capacidad-operativa-escalabilidad-y-evolución)
+10. [Identidad y filosofía del proyecto](#10-identidad-y-filosofía-del-proyecto)
+11. [El origen del nombre](#11-el-origen-del-nombre)
+12. [Identidad visual y dirección artística](#12-identidad-visual-y-dirección-artística)
+13. [Alcance y consideraciones técnicas](#13-alcance-y-consideraciones-técnicas)
+
 # PRÓLOGO
 ### Justin Sun
 
