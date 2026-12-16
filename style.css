@@ -12,6 +12,7 @@ html, body { overflow-x: hidden; }
     --glass-bg: rgba(5, 5, 5, 0.7);
     --glass-border: rgba(57, 255, 20, 0.3);
     --neon-violet: #bf00ff;
+    --red: #FD2D2B;
 }
 
 body {
@@ -242,8 +243,7 @@ body {
 }
 
 .btn-sr {
-    flex: 1 1 100%;
-    width: 100%;
+    flex: 1 1 calc(50% - 5px);
     padding: 12px;
     background: rgba(160, 32, 240, 0.1);
     color: #d8b4fe;
@@ -265,6 +265,58 @@ body {
     background: rgba(160, 32, 240, 0.2);
     border-color: #d8b4fe;
     box-shadow: 0 0 15px rgba(160, 32, 240, 0.4);
+    color: #fff;
+}
+
+.btn-red {
+    flex: 1 1 calc(50% - 5px);
+    padding: 12px;
+    background: rgba(253, 45, 43, 0.08);
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-red:hover {
+    background: rgba(253, 45, 43, 0.2);
+    box-shadow: 0 0 18px rgba(253, 45, 43, 0.6);
+    color: #fff;
+}
+
+.btn-vender {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 14px;
+    background: rgba(57, 255, 20, 0.12);
+    color: var(--toxic-green);
+    border: 1px solid var(--toxic-green);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+}
+.btn-vender:hover {
+    background: rgba(57, 255, 20, 0.25);
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.55);
     color: #fff;
 }
 
@@ -448,12 +500,10 @@ body {
     color: var(--text-main);
     font-size: 14px;
     line-height: 1.7;
-
     max-width: 420px;
     margin-left: 0;
     padding-left: 0;
     padding-right: 20px;
-
     background: transparent;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -554,15 +604,6 @@ body {
     color: var(--toxic-green);
     background: rgba(57, 255, 20, 0.1);
     text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
-}
-
-@media (max-width: 900px) {
-    .lang-switch {
-        top: 12px;
-        right: 12px;
-        font-size: 11px;
-    }
-    .lang-switch button { padding: 6px 10px; }
 }
 
 .feedback-msg {
@@ -698,6 +739,220 @@ body {
     transform: translateY(-2px);
 }
 
+#modal-compra .modal-compra-custom {
+    position: relative;
+    background-color: #050505;
+    background-image: url("assets/fondo_compra.png");
+    background-size: contain;
+    background-position: right center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    border: 1px solid var(--toxic-green);
+    padding: 40px;
+    max-width: 98vw;
+    width: 1350px;
+    height: 75vh;
+    max-height: 700px;
+    box-shadow: 0 0 60px rgba(57, 255, 20, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+#modal-compra .modal-compra-custom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(5, 5, 5, 0.96) 0%,
+        rgba(5, 5, 5, 0.90) 38%,
+        rgba(5, 5, 5, 0.45) 55%,
+        rgba(5, 5, 5, 0) 75%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+#modal-compra .modal-close {
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.compra-content {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    max-width: 480px;
+    padding: 10px 20px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.compra-title {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--toxic-green);
+    text-shadow: 0 0 18px rgba(57, 255, 20, 0.8), 0 2px 8px rgba(0, 0, 0, 0.95);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-left: 4px solid var(--neon-red);
+    padding-left: 14px;
+}
+
+.compra-sub {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #f5f5f5;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+    margin-bottom: 26px;
+}
+
+.compra-sub p { margin-bottom: 14px; }
+.compra-sub strong { color: var(--toxic-green); }
+
+.compra-como {
+    border-left: 2px solid var(--toxic-green);
+    padding-left: 12px;
+    color: #e5e5e5;
+}
+
+.compra-nota {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.btn-abrir-bot {
+    display: inline-block;
+    background: #0088cc;
+    color: #fff;
+    padding: 17px 38px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 24px rgba(0, 136, 204, 0.65);
+    transition: all 0.2s;
+}
+.btn-abrir-bot:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 34px rgba(0, 136, 204, 0.95);
+    color: #fff;
+}
+
+.modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 670px;
+    background-color: var(--bg);
+    background-image: url('assets/bg-modal-wallet.png');
+    background-position: right center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(253, 45, 43, 0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 0 40px rgba(253, 45, 43, 0.25);
+}
+
+.modal-left {
+    position: relative;
+    z-index: 2;
+    width: 52%;
+    padding: 36px 30px;
+    background: linear-gradient(90deg, #000 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-badge {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.modal-title-big {
+    font-size: 46px;
+    line-height: 0.95;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -1px;
+    text-shadow: 0 0 18px rgba(253, 45, 43, 0.45);
+}
+
+.accent { color: var(--red); }
+
+.modal-favorite {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin: 6px 0 4px;
+    line-height: 1.25;
+}
+
+.modal-favorite strong { color: var(--red); }
+
+.modal-desc {
+    color: #d0d0d0;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.modal-desc strong { color: var(--red); }
+
+.btn-download {
+    display: inline-block;
+    width: 50%;
+    max-width: 220px;
+    background: var(--red);
+    color: #000;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-align: center;
+    margin-top: 10px;
+    box-shadow: 0 0 16px rgba(253, 45, 43, 0.45);
+    transition: transform .2s, box-shadow .2s;
+}
+.btn-download:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px rgba(253, 45, 43, 0.8);
+}
+
+#walletModal .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 3;
+    background: transparent;
+    border: none;
+    color: var(--red);
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(253, 45, 43, 0.8);
+}
+
 @media (max-width: 1024px) {
     #modal-info .modal,
     #modal-bot .modal {
@@ -777,223 +1032,7 @@ body {
     }
     .sr-instructions { text-align: left; font-size: 13px; margin-bottom: 20px; }
     .btn-vote-action { width: 100%; text-align: center; padding: 12px; font-size: 16px; }
-}
 
-@media (max-width: 500px) {
-    .card { padding: 20px; }
-    .card-header h1 { font-size: 18px; }
-
-    .button-group { flex-direction: column; gap: 8px; }
-    .button-group .btn-bot,
-    .button-group .btn-info,
-    .button-group .btn-sr {
-        width: 100%;
-        flex: 1 1 100%;
-    }
-
-    .payment-box { flex-direction: column; text-align: center; }
-    .address-info { width: 100%; }
-    .sr-title { font-size: 18px; }
-    .sr-subtitle { font-size: 14px; }
-    .sr-text-container { padding: 15px; }
-}
-
-@media (max-height: 700px) {
-    #modal-sr .modal {
-        height: 90vh;
-    }
-
-.lang-switch {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    display: flex;
-    background: rgba(5, 5, 5, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 6px;
-    overflow: hidden;
-    z-index: 1001;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-.lang-switch button {
-    background: transparent;
-    border: none;
-    color: var(--text-dim);
-    padding: 8px 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    letter-spacing: inherit;
-    transition: all 0.2s;
-}
-.lang-switch button:hover { color: #fff; }
-.lang-switch button.active {
-    color: var(--toxic-green);
-    background: rgba(57, 255, 20, 0.1);
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
-}
-@media (max-width: 900px) {
-    .lang-switch { top: 12px; right: 12px; font-size: 11px; }
-    .lang-switch button { padding: 6px 10px; }
-}
-
-}
-
-/* ============================================================
-   BOTÓN VENDER ENERGÍA (card)
-   ============================================================ */
-.btn-vender {
-    flex: 1 1 100%;
-    width: 100%;
-    padding: 14px;
-    background: rgba(57, 255, 20, 0.12);
-    color: var(--toxic-green);
-    border: 1px solid var(--toxic-green);
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
-}
-.btn-vender:hover {
-    background: rgba(57, 255, 20, 0.25);
-    box-shadow: 0 0 25px rgba(57, 255, 20, 0.55);
-    color: #fff;
-}
-
-/* ============================================================
-   MODAL VENDER ENERGÍA
-   ============================================================ */
-#modal-compra .modal-compra-custom {
-    position: relative;
-    background-color: #050505;
-    background-image: url("assets/fondo_compra.png");
-    background-size: contain;
-    background-position: right center;
-    background-repeat: no-repeat;
-    border-radius: 10px;
-    border: 1px solid var(--toxic-green);
-    padding: 40px;
-    max-width: 98vw;
-    width: 1350px;
-    height: 75vh;
-    max-height: 700px;
-    box-shadow: 0 0 60px rgba(57, 255, 20, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: hidden;
-}
-
-#modal-compra .modal-compra-custom::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to right,
-        rgba(5, 5, 5, 0.96) 0%,
-        rgba(5, 5, 5, 0.90) 38%,
-        rgba(5, 5, 5, 0.45) 55%,
-        rgba(5, 5, 5, 0) 75%
-    );
-    z-index: 1;
-    pointer-events: none;
-}
-
-#modal-compra .modal-close {
-    top: 20px;
-    right: 20px;
-    z-index: 10;
-}
-
-.compra-content {
-    position: relative;
-    z-index: 2;
-    text-align: left;
-    max-width: 480px;
-    padding: 10px 20px 10px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.compra-title {
-    font-size: 36px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--toxic-green);
-    text-shadow: 0 0 18px rgba(57, 255, 20, 0.8), 0 2px 8px rgba(0, 0, 0, 0.95);
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    border-left: 4px solid var(--neon-red);
-    padding-left: 14px;
-}
-
-.compra-sub {
-    font-size: 15.5px;
-    line-height: 1.75;
-    color: #f5f5f5;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
-    margin-bottom: 26px;
-}
-
-.compra-sub p {
-    margin-bottom: 14px;
-}
-
-.compra-sub strong {
-    color: var(--toxic-green);
-}
-
-.compra-como {
-    border-left: 2px solid var(--toxic-green);
-    padding-left: 12px;
-    color: #e5e5e5;
-}
-
-.compra-nota {
-    color: #ccc;
-    font-size: 14px;
-}
-
-.btn-abrir-bot {
-    display: inline-block;
-    background: #0088cc;
-    color: #fff;
-    padding: 17px 38px;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: bold;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    box-shadow: 0 0 24px rgba(0, 136, 204, 0.65);
-    transition: all 0.2s;
-}
-.btn-abrir-bot:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 34px rgba(0, 136, 204, 0.95);
-    color: #fff;
-}
-
-/* ============================================================
-   MODAL VENDER
-   ============================================================ */
-@media (max-width: 900px) {
     #modal-compra .modal-compra-custom {
         width: 100%;
         height: 90vh;
@@ -1038,5 +1077,64 @@ body {
         text-align: center;
         padding: 15px;
         font-size: 16px;
+    }
+
+    .lang-switch {
+        top: 12px;
+        right: 12px;
+        font-size: 11px;
+    }
+    .lang-switch button { padding: 6px 10px; }
+}
+
+@media (max-width: 700px) {
+    .modal-container {
+        flex-direction: column;
+        min-height: auto;
+        background-size: contain;
+        background-position: top center;
+    }
+    .modal-left {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.82);
+        padding: 28px 20px;
+    }
+    .modal-title-big {
+        font-size: 32px;
+    }
+    .modal-favorite {
+        font-size: 17px;
+    }
+    .btn-download {
+        width: 60%;
+        max-width: 200px;
+        align-self: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .card { padding: 20px; }
+    .card-header h1 { font-size: 18px; }
+
+    .button-group { flex-direction: column; gap: 8px; }
+    .button-group .btn-bot,
+    .button-group .btn-info,
+    .button-group .btn-sr,
+    .button-group .btn-red,
+    .button-group .btn-vender {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .payment-box { flex-direction: column; text-align: center; }
+    .address-info { width: 100%; }
+    .sr-title { font-size: 18px; }
+    .sr-subtitle { font-size: 14px; }
+    .sr-text-container { padding: 15px; }
+}
+
+@media (max-height: 700px) {
+    #modal-sr .modal {
+        height: 90vh;
     }
 }
