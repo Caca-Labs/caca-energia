@@ -286,12 +286,12 @@ El siguiente esquema representa la organización funcional del sistema:
                      │
           ┌──────────┼──────────┐
           │          │          │
-     ┌────▼────┐ ┌───▼────┐ ┌───▼─────┐
-     │   DB    │ │ WALLET │ │ SERVICIOS│
+     ┌────▼────┐ ┌───▼─────┐ ┌──▼───────┐
+     │   DB    │ │ WALLET  │ │ SERVICIOS│
      │         │ │OPERATIVA│ │ EXTERNOS │
-     └─────────┘ └───┬────┘ └────┬─────┘
-                     │           │
-                     └─────┬─────┘
+     └─────────┘ └───┬─────┘ └────┬─────┘
+                     │            │
+                     └─────┬──────┘
                            │
                      ┌─────▼─────┐
                      │           │
