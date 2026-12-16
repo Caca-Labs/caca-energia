@@ -1,7 +1,7 @@
 ---
 permalink: /whitepaper/
 ---
-
+![CACA Energía - Portada](../assets/caca-1.png)
 # Índice
 
 1. [Resumen ejecutivo](#1-resumen-ejecutivo)
