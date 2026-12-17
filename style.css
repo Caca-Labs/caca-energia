@@ -1,291 +1,1328 @@
-const TRANSLATIONS = {
-    es: {
-        "avail.label": "DISPONIBLE",
-        "avail.loading": "Consultando...",
-        "avail.out_of_stock": "SIN STOCK (15min)",
-        "avail.offline": "OFFLINE",
-        "avail.energy_prefix": "⚡ ",
-        "avail.energy_suffix": " ENERGY",
-	"btn.vender": "⚡ Vender energía",
-	"btn.tools": "🔥 HERRAMIENTAS TRON",
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow-x: hidden; }
 
+:root {
+    --toxic-green: #39ff14;
+    --neon-red: #ff003c;
+    --neon-cyan: #00e5ff;
+    --hazard-yellow: #f5c518;
+    --dark-bg: #050505;
+    --text-main: #e0e0e0;
+    --text-dim: #888;
+    --glass-bg: rgba(5, 5, 5, 0.7);
+    --glass-border: rgba(57, 255, 20, 0.3);
+    --neon-violet: #bf00ff;
+    --red: #FD2D2B;
+}
 
-	"compra.title": "VENDÉ TU ENERGÍA",
-	"compra.p1": "Pagamos <strong>15.0 sun</strong> por unidad de energía.<br>Mínimo para operar: 	<strong>200.000</strong>.<br>Si tenés más, <strong>te compramos toda la energía que puedas 	delegar</strong>.<br>Pago calculado por <strong>30 minutos</strong> de uso.",
-	"compra.p2": "<strong>Cómo funciona:</strong><br>- Poné tu wallet TRON.<br>- Analizamos cuánta energía podés 	delegar.<br>- Te decimos cuánto te pagamos por toda tu energía.<br>- Delegás la energía a nuestra wallet y 	tocás <strong>Ya realicé la delegación</strong>.",
-	"compra.p3": "Tenés <strong>10 minutos</strong> para completar toda la operación.<br><strong>	Importante:</strong> cada wallet puede vender una vez cada 24h.<br>El pago se envía a la misma wallet que 	pusiste.",
-	"compra.btn": "🤖 Abrir Bot",
+body {
+    min-height: 100vh;
+    background-color: var(--dark-bg);
+    background-image: url('assets/bg-caca.png');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 1vw;
+}
 
-	"tools.badge": "ECOSISTEMA TRON",
-	"tools.title": "HERRAMIENTAS<br><span class=\"accent\">TRON</span>",
-	"tools.fav": "Caja de herramientas para la <strong>red TRON</strong>.",
-	"tools.t1_title": "TExplorer",
-	"tools.t1_desc": "Un explorador de bloques independiente. Rastrea transacciones y bloques sin depender de los 	exploradores tradicionales.",
-	"tools.t1_btn": "ABRIR TEXPLORER",
-	"tools.t2_title": "TxGhost",
-	"tools.t2_desc": "Monitor TRC20 para <strong>BRST</strong>. Seguimiento en tiempo real de movimientos, 	alertas para la comunidad de brutus.finance.",
-	"tools.t2_btn": "ABRIR TXGHOST",
-	"tools.t3_title": "Cementerio de Estables",
-	"tools.t3_desc": "Analiza si una dirección de TRON está bloqueada por Tether. Verifica el estado antes de 	mover fondos.",
-	"tools.t3_btn": "ABRIR CEMENTERIO",
+.app {
+    width: 100%;
+    max-width: 490px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
 
-        "header.title": "COMPRAR ENERGÍA TRON",
-        "header.subtitle": "Envía el monto exacto, luego notifica el pago.<br>La energía se envía a tu wallet.",
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(57, 255, 20, 0.05);
+    padding: 28px;
+    position: relative;
+}
 
-        "step1.label": "1. Selecciona el paquete:",
-        "step1.pkg65": "1 envío ≈65K ⚡",
-        "step1.pkg131": "2 envíos ≈131K ⚡",
-        "step1.price_3": "3 TRX (15 min)",
-        "step1.price_6": "6 TRX (15 min)",
+.availability-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    transition: border-color 0.3s;
+}
+.availability-panel.online { border-color: rgba(57, 255, 20, 0.4); box-shadow: inset 0 0 10px rgba(57, 255, 20, 0.1); }
+.availability-panel.offline { border-color: rgba(255, 0, 60, 0.4); box-shadow: inset 0 0 10px rgba(255, 0, 60, 0.1); }
 
-        "step2.label": "2. Envía {price} a esta dirección:",
-        "step2.deposit_label": "DIRECCIÓN DE DEPÓSITO",
-        "step2.copy": "Copiar Dirección",
-        "step2.copied": "✓ Dirección copiada",
+.avail-label { display: flex; align-items: center; gap: 8px; color: var(--text-dim); }
+.avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #666; }
+.online .avail-dot { background: var(--toxic-green); box-shadow: 0 0 8px var(--toxic-green); animation: pulse 1.5s infinite; }
+.offline .avail-dot { background: var(--neon-red); box-shadow: 0 0 8px var(--neon-red); }
 
-        "step3.label": "3. Notifica tu pago:",
-        "step3.notify": "NOTIFICAR PAGO",
+.avail-value { font-size: 16px; font-weight: bold; color: #fff; letter-spacing: 1px; }
+.online .avail-value { color: var(--toxic-green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+.offline .avail-value { color: var(--neon-red); text-shadow: 0 0 8px rgba(255, 0, 60, 0.4); }
 
-        "btn.bot": "🤖 Bot",
-        "btn.info": "¿Qué es CACA-ENERGIA?",
-        "btn.sr": "Super Representante",
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; box-shadow: 0 0 12px var(--toxic-green); }
+    100% { opacity: 0.6; }
+}
 
-        "notify.title": "COMPLETAR PEDIDO",
-        "notify.wallet_label": "WALLET DE PAGO (TRON)",
-        "notify.wallet_ph": "T...",
-        "notify.txid_label": "HASH DE TRANSACCIÓN (TXID)",
-        "notify.txid_ph": "Pega el hash de tu pago aquí",
-        "notify.contact_label": "CONTACTO (SOPORTE)",
-        "notify.contact_ph": "@usuario de Telegram o Email",
-        "notify.disclaimer": "⚠ Al enviar, aceptas que este es un <strong>servicio manual P2P</strong>. La energía se delega una vez verificado el depósito.",
-        "notify.submit": "VALIDAR Y COMPRAR",
-        "notify.submit_sending": "ENVIANDO...",
-        "notify.help": "⚠️ ¿Algo salió mal?",
-        "notify.help_link": "Contactar Soporte",
-        "notify.token_missing": "❌ Token no disponible. Cerrá y reabrí el modal.",
-        "notify.bad_wallet": "❌ Dirección TRON inválida.",
-        "notify.bad_txid": "❌ TXID inválido (debe tener 64 caracteres).",
-        "notify.bad_contact": "❌ Indicá un contacto válido.",
-        "notify.success": "✅ Pedido recibido. La energía se delegará en breve.",
-        "notify.unknown_error": "❌ Error desconocido",
-        "notify.conn_error": "❌ Error de conexión. Guardá el TXID y avisame.",
+.card-header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+}
+.card-header h1 {
+    color: var(--toxic-green);
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    margin-bottom: 8px;
+}
+.card-header p { color: var(--text-dim); font-size: 12px; line-height: 1.4; }
 
-        "info.title": "MANIFIESTO",
-        "info.h1": "¿QUÉ ES CACA-ENERGIA?",
-        "info.p1": "<strong>CACA-ENERGIA</strong> es mi proyecto independiente dentro del ecosistema TRON. Compro y vendo energía, comercializo órdenes y facilito operaciones entre quienes necesitan recursos para operar y quienes tienen energía disponible para vender.",
-        "info.p2": "No es solamente un bot. Es un servicio de compraventa e intermediación de energía que combina automatización, gestión de órdenes y operaciones comerciales directas.",
-        "info.p3": "Mi objetivo es aprovechar las oportunidades del mercado energético de TRON, poner recursos en circulación y generar rentabilidad mediante operaciones reales dentro de la red.",
-        "info.h2": "¿POR QUÉ CACA?",
-        "info.p4": "La historia del nombre es bastante menos sofisticada que la tecnología que hay detrás.",
-        "info.p5": "Tengo una costumbre: cuando necesito ponerle un nombre rápido a algo y no quiero perder tiempo buscando algo original, complicado o demasiado pretencioso, termina llamándose CACA.",
-        "info.p6": "La costumbre llegó a tal punto que hasta mi trabajo empezaron a pasarme documentos identificados con nombres como «caca». Parece que el hábito es contagioso y ya no distingue entre proyectos personales y laborales.",
-        "info.p7": "Cuando llegó el momento de ponerle un nombre al bot, tenía dos opciones: pasar horas buscando una marca que sonara a startup tecnológica o mantener la tradición.",
-        "info.p8": "Elegí la segunda.",
-        "info.p9": "Así nació CACA-ENERGIA.",
-        "info.p10": "No hay una estrategia de branding detrás, ni un acrónimo misterioso, ni una explicación técnica escondida. Simplemente necesitaba un nombre para el bot y CACA estaba disponible en mi cabeza.",
-        "info.p11": "A veces, la mejor decisión es no complicar lo que no necesita complicaciones.",
-        "info.h3": "¿QUÉ HAGO EXACTAMENTE?",
-        "info.li1": "<strong>Compro energía:</strong> Adquiero energía TRON de usuarios y proveedores que tienen recursos disponibles y quieren convertirlos en liquidez.",
-        "info.li2": "<strong>Vendo energía:</strong> Comercializo órdenes de energía para usuarios que necesitan recursos para realizar transacciones en la red TRON.",
-        "info.li3": "<strong>Intermedio operaciones:</strong> Conecto a compradores y vendedores, gestiono operaciones y obtengo un margen por facilitar el intercambio.",
-        "info.li4": "<strong>Automatizo procesos:</strong> Utilizo mi propio bot para detectar delegaciones, gestionar órdenes y automatizar tareas operativas. La idea es reducir trabajo manual y hacer que las operaciones sean más eficientes.",
-        "info.h4": "¿QUÉ ME DIFERENCIA?",
-        "info.p12": "No pretendo construir otra startup con palabras grandilocuentes, promesas de revolución financiera y presentaciones corporativas.",
-        "info.p13": "Trabajo de manera independiente, utilizo infraestructura y herramientas propias y busco oportunidades comerciales concretas dentro de TRON.",
-        "info.p14": "No necesito ser TRON maxi para operar en TRON. Me interesa entender cómo funciona la red, aprovechar sus recursos y convertir ese conocimiento en un negocio sostenible.",
-        "info.quote": "CACA-ENERGIA: una marca deliberadamente absurda para un negocio que opera con recursos reales, liquidez y rentabilidad.",
+.selector-section { margin-bottom: 20px; }
 
-        "sr.title": "¡HORA DE VOTAR!",
-        "sr.subtitle": "Vota por <strong>BRUTUS</strong> como Super Representante.",
-        "sr.li1": "Abrí <strong>TronScan.org</strong> y conecta tu billetera.",
-        "sr.li2": "Stakea TRX para obtener <strong>TP (Tron Power)</strong>.",
-        "sr.li3": "Busca <strong>Brutus</strong> en la lista de SR y dale tus votos.",
-        "sr.li4": "Un voto menos para las mascotas de Sun es un voto para mejorar la red.",
-        "sr.vote": "⚡ VOTAR AHORA",
+.selector-label {
+    font-size: 12px;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
-        "bot.title": "CACA-ENERGIA BOT",
-        "bot.h1": "¿Por qué usar el bot?",
-        "bot.p1": "El bot de Telegram es la forma más rápida y cómoda de comprar energía. No necesitas abrir el navegador ni recordar direcciones.",
-        "bot.li1": "<strong style=\"color: #0088cc;\">Rápido:</strong> Todo el proceso en un solo chat.",
-        "bot.li2": "<strong style=\"color: #0088cc;\">Automático:</strong> La energía se delega al instante.",
-        "bot.li3": "<strong style=\"color: #0088cc;\">Seguro:</strong> Misma validación on-chain que la web.",
-        "bot.li4": "<strong style=\"color: #0088cc;\">Siempre disponible:</strong> 24/7.",
-        "bot.cta": "🤖 Abrir Bot en Telegram"
-    },
+.energy-options { display: flex; gap: 10px; margin-bottom: 12px; }
 
-    en: {
-        "avail.label": "AVAILABLE",
-        "avail.loading": "Checking...",
-        "avail.out_of_stock": "OUT OF STOCK (15min)",
-        "avail.offline": "OFFLINE",
-        "avail.energy_prefix": "⚡ ",
-        "avail.energy_suffix": " ENERGY",
-	"btn.vender": "⚡ Sell energy",
-	"btn.tools": "🔥 TRON TOOLS",
+.energy-btn {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #333;
+    padding: 14px;
+    border-radius: 6px;
+    color: #aaa;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: bold;
+}
+.energy-btn:hover { border-color: var(--toxic-green); color: #fff; }
+.energy-btn.active {
+    border-color: var(--toxic-green);
+    color: var(--toxic-green);
+    background: rgba(57, 255, 20, 0.1);
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+}
 
+.payment-box {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.qr-container { background: #fff; padding: 6px; border-radius: 8px; flex-shrink: 0; }
+.qr-container img { width: 100px; height: 100px; display: block; }
 
-	"compra.title": "SELL YOUR ENERGY",
-	"compra.p1": "We pay <strong>15.0 sun</strong> per energy unit.<br>Minimum to operate: 	<strong>200,000</strong>.<br>If you have more, <strong>we buy all the energy you can delegate</strong>.<br>Payment calculated for <strong>30 minutes</strong> of use.",
-	"compra.p2": "<strong>How it works:</strong><br>- Enter your TRON wallet.<br>- We analyze how much energy you can delegate.<br>- We tell you how much we pay for all your energy.<br>- Delegate the energy to our wallet and tap <strong>I've completed the delegation</strong>.",
-	"compra.p3": "You have <strong>10 minutes</strong> to complete the whole operation.<br><strong>Important:</strong> each wallet can sell once every 24h.<br>Payment is sent to the same wallet you entered.",
-	"compra.btn": "🤖 Open Bot",
+.address-info { flex: 1; min-width: 180px; }
+.address-label { font-size: 10px; color: #666; letter-spacing: 1px; margin-bottom: 4px; }
+.address-text {
+    font-size: 12px;
+    color: var(--toxic-green);
+    word-break: break-all;
+    background: #111;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #333;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+.address-text:hover { border-color: var(--toxic-green); background: rgba(57,255,20,0.05); }
 
-	"tools.badge": "TRON ECOSYSTEM",
-	"tools.title": "TRON<br><span class=\"accent\">TOOLS</span>",
-	"tools.fav": "Toolbox for the <strong>TRON network</strong>.",
-	"tools.t1_title": "TExplorer",
-	"tools.t1_desc": "An independent block explorer. Track transactions and blocks without relying on traditional explorers.",
-	"tools.t1_btn": "OPEN TEXPLORER",
-	"tools.t2_title": "TxGhost",
-	"tools.t2_desc": "TRC20 monitor for <strong>BRST</strong>. Real-time tracking of movements, alerts for the 	brutus.finance community.",
-	"tools.t2_btn": "OPEN TXGHOST",
-	"tools.t3_title": "Stablecoin Graveyard",
-	"tools.t3_desc": "Checks if a TRON address is blocked by Tether. Verify status before moving funds.",
-	"tools.t3_btn": "OPEN GRAVEYARD",
+.btn-copy {
+    background: none;
+    border: 1px solid var(--toxic-green);
+    color: var(--toxic-green);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    width: 100%;
+}
+.btn-copy:hover { background: rgba(57,255,20,0.1); }
 
-        "header.title": "BUY TRON ENERGY",
-        "header.subtitle": "Send the exact amount, then notify the payment.<br>Energy is sent to your wallet.",
+.btn-notify {
+    width: 100%;
+    padding: 16px;
+    background: var(--neon-red);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.3);
+}
+.btn-notify:hover { background: #ff1a53; box-shadow: 0 0 30px rgba(255, 0, 60, 0.6); }
 
-        "step1.label": "1. Select the package:",
-        "step1.pkg65": "1 send ≈65K ⚡",
-        "step1.pkg131": "2 send ≈131K ⚡",
-        "step1.price_3": "3 TRX (15 min)",
-        "step1.price_6": "6 TRX (15 min)",
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed rgba(57, 255, 20, 0.3);
+}
 
-        "step2.label": "2. Send {price} to this address:",
-        "step2.deposit_label": "DEPOSIT ADDRESS",
-        "step2.copy": "Copy Address",
-        "step2.copied": "✓ Address copied",
+.btn-bot, .btn-info {
+    flex: 1 1 calc(50% - 5px);
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
 
-        "step3.label": "3. Notify your payment:",
-        "step3.notify": "NOTIFY PAYMENT",
+.btn-bot {
+    background: rgba(0, 136, 204, 0.1);
+    color: #0088cc;
+    border: 1px solid #0088cc;
+}
+.btn-bot:hover {
+    background: rgba(0, 136, 204, 0.2);
+    box-shadow: 0 0 15px rgba(0, 136, 204, 0.4);
+    color: #fff;
+}
 
-        "btn.bot": "🤖 Bot",
-        "btn.info": "What is CACA-ENERGIA?",
-        "btn.sr": "Super Representative",
+.btn-info {
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--text-dim);
+    border: 1px dashed #444;
+}
+.btn-info:hover {
+    color: var(--toxic-green);
+    border-color: var(--toxic-green);
+    background: rgba(57, 255, 20, 0.05);
+}
 
-        "notify.title": "COMPLETE ORDER",
-        "notify.wallet_label": "PAYMENT WALLET (TRON)",
-        "notify.wallet_ph": "T...",
-        "notify.txid_label": "TRANSACTION HASH (TXID)",
-        "notify.txid_ph": "Paste your payment hash here",
-        "notify.contact_label": "CONTACT (SUPPORT)",
-        "notify.contact_ph": "@Telegram user or Email",
-        "notify.disclaimer": "⚠ By submitting, you accept that this is a <strong>manual P2P service</strong>. Energy is delegated once the deposit is verified.",
-        "notify.submit": "VALIDATE & BUY",
-        "notify.submit_sending": "SENDING...",
-        "notify.help": "⚠️ Something went wrong?",
-        "notify.help_link": "Contact Support",
-        "notify.token_missing": "❌ Token unavailable. Close and reopen the modal.",
-        "notify.bad_wallet": "❌ Invalid TRON address.",
-        "notify.bad_txid": "❌ Invalid TXID (must be 64 characters).",
-        "notify.bad_contact": "❌ Enter a valid contact.",
-        "notify.success": "✅ Order received. Energy will be delegated shortly.",
-        "notify.unknown_error": "❌ Unknown error",
-        "notify.conn_error": "❌ Connection error. Save your TXID and contact me.",
+.btn-sr {
+    flex: 1 1 calc(50% - 5px);
+    padding: 12px;
+    background: rgba(160, 32, 240, 0.1);
+    color: #d8b4fe;
+    border: 1px dashed #a020f0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-sr:hover {
+    background: rgba(160, 32, 240, 0.2);
+    border-color: #d8b4fe;
+    box-shadow: 0 0 15px rgba(160, 32, 240, 0.4);
+    color: #fff;
+}
 
-        "info.title": "MANIFESTO",
-        "info.h1": "WHAT IS CACA-ENERGIA?",
-        "info.p1": "<strong>CACA-ENERGIA</strong> is my independent project within the TRON ecosystem. I buy and sell energy, trade orders and facilitate operations between those who need resources to operate and those who have energy available to sell.",
-        "info.p2": "It's not just a bot. It's an energy trading and brokerage service that combines automation, order management and direct commercial operations.",
-        "info.p3": "My goal is to seize opportunities in the TRON energy market, put resources into circulation and generate profitability through real operations on the network.",
-        "info.h2": "WHY CACA?",
-        "info.p4": "The story behind the name is far less sophisticated than the technology behind it.",
-        "info.p5": "I have a habit: when I need to name something quickly and don't want to waste time looking for something original, complicated or too pretentious, it ends up being called CACA.",
-        "info.p6": "The habit reached such a point that even at work people started handing me documents labeled with names like «caca». The habit seems contagious and no longer distinguishes between personal and work projects.",
-        "info.p7": "When the time came to name the bot, I had two options: spend hours looking for a brand that sounded like a tech startup, or keep the tradition.",
-        "info.p8": "I chose the second.",
-        "info.p9": "That's how CACA-ENERGIA was born.",
-        "info.p10": "There's no branding strategy behind it, no mysterious acronym, no hidden technical explanation. I just needed a name for the bot and CACA was available in my head.",
-        "info.p11": "Sometimes the best decision is not to complicate what doesn't need complicating.",
-        "info.h3": "WHAT DO I DO EXACTLY?",
-        "info.li1": "<strong>I buy energy:</strong> I acquire TRON energy from users and providers who have available resources and want to turn them into liquidity.",
-        "info.li2": "<strong>I sell energy:</strong> I trade energy orders for users who need resources to make transactions on the TRON network.",
-        "info.li3": "<strong>I broker operations:</strong> I connect buyers and sellers, manage operations and earn a margin for facilitating the exchange.",
-        "info.li4": "<strong>I automate processes:</strong> I use my own bot to detect delegations, manage orders and automate operational tasks. The idea is to reduce manual work and make operations more efficient.",
-        "info.h4": "WHAT SETS ME APART?",
-        "info.p12": "I don't intend to build another startup with grandiloquent words, promises of financial revolution and corporate presentations.",
-        "info.p13": "I work independently, use my own infrastructure and tools, and look for concrete commercial opportunities within TRON.",
-        "info.p14": "I don't need to be a TRON maxi to operate on TRON. I'm interested in understanding how the network works, leveraging its resources and turning that knowledge into a sustainable business.",
-        "info.quote": "CACA-ENERGIA: a deliberately absurd brand for a business that operates with real resources, liquidity and profitability.",
+.btn-red {
+    flex: 1 1 calc(50% - 5px);
+    padding: 12px;
+    background: rgba(253, 45, 43, 0.08);
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-red:hover {
+    background: rgba(253, 45, 43, 0.2);
+    box-shadow: 0 0 18px rgba(253, 45, 43, 0.6);
+    color: #fff;
+}
 
-        "sr.title": "TIME TO VOTE!",
-        "sr.subtitle": "Vote for <strong>BRUTUS</strong> as Super Representative.",
-        "sr.li1": "Open <strong>TronScan.org</strong> and connect your wallet.",
-        "sr.li2": "Stake TRX to get <strong>TP (Tron Power)</strong>.",
-        "sr.li3": "Find <strong>Brutus</strong> in the SR list and cast your votes.",
-        "sr.li4": "One less vote for Sun's pets is a vote to improve the network.",
-        "sr.vote": "⚡ VOTE NOW",
+.btn-vender {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 14px;
+    background: rgba(57, 255, 20, 0.12);
+    color: var(--toxic-green);
+    border: 1px solid var(--toxic-green);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+}
+.btn-vender:hover {
+    background: rgba(57, 255, 20, 0.25);
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.55);
+    color: #fff;
+}
 
-        "bot.title": "CACA-ENERGIA BOT",
-        "bot.h1": "Why use the bot?",
-        "bot.p1": "The Telegram bot is the fastest and most convenient way to buy energy. No need to open a browser or remember addresses.",
-        "bot.li1": "<strong style=\"color: #0088cc;\">Fast:</strong> The whole process in a single chat.",
-        "bot.li2": "<strong style=\"color: #0088cc;\">Automatic:</strong> Energy is delegated instantly.",
-        "bot.li3": "<strong style=\"color: #0088cc;\">Secure:</strong> Same on-chain validation as the website.",
-        "bot.li4": "<strong style=\"color: #0088cc;\">Always available:</strong> 24/7.",
-        "bot.cta": "🤖 Open Bot on Telegram"
+.btn-sos-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 0, 60, 0.1);
+    border: 2px solid var(--neon-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+    transition: all 0.3s;
+    z-index: 1000;
+}
+.btn-sos-floating:hover {
+    background: var(--neon-red);
+    box-shadow: 0 0 30px rgba(255, 0, 60, 0.8);
+    transform: scale(1.1);
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+    background: #0a0a0a;
+    border-radius: 8px;
+    border: 1px solid var(--neon-red);
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 0 50px rgba(255, 0, 60, 0.2), inset 0 0 30px rgba(0,0,0,0.8);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal::-webkit-scrollbar { width: 6px; }
+.modal::-webkit-scrollbar-track { background: #111; }
+.modal::-webkit-scrollbar-thumb { background: var(--neon-red); border-radius: 4px; }
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid #333;
+    border-radius: 4px;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+    transition: all 0.2s;
+}
+.modal-close:hover { color: var(--neon-red); border-color: var(--neon-red); }
+
+.modal-title {
+    color: var(--toxic-green);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #222;
+    padding-bottom: 12px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+}
+
+#modal-notify .modal {
+    background-color: #050505;
+    background-image: url('assets/consola.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    border: 1px solid var(--neon-red);
+    padding: 60px 50px;
+    max-width: 1000px;
+    width: 95%;
+    min-height: 600px;
+    position: relative;
+    box-shadow: 0 0 80px rgba(255, 0, 60, 0.4), inset 0 0 40px rgba(0,0,0,0.9);
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#modal-notify form {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: transparent;
+    padding: 30px;
+    border-radius: 8px;
+    border: none;
+    backdrop-filter: none;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);
+}
+
+#modal-notify .form-input {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 15px;
+    font-size: 15px;
+}
+
+#modal-notify .modal-title {
+    text-align: center;
+    border-bottom: 1px solid rgba(57, 255, 20, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(57, 255, 20, 0.5);
+}
+
+#modal-notify .modal-close {
+    top: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+}
+
+#modal-info .modal {
+    background-color: #050505;
+    background-image:
+        linear-gradient(to right, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.85) 0%, transparent 70%),
+        url('assets/fondo_modal.png');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    border: 1px solid var(--neon-red);
+    padding: 60px;
+    max-width: 98vw;
+    width: 1350px;
+    height: 85vh;
+    box-shadow: 0 0 50px rgba(255, 0, 60, 0.3), inset 0 0 30px rgba(0,0,0,0.8);
+    overflow-y: hidden;
+}
+
+#modal-bot .modal {
+    background-color: #050505;
+    background-image:
+        linear-gradient(to right, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.8) 0%, transparent 70%),
+        url('assets/bg-caca-bot2.png');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    border: 1px solid #0088cc;
+    padding: 60px;
+    max-width: 98vw;
+    width: 1350px;
+    height: 85vh;
+    box-shadow: 0 0 50px rgba(0, 136, 204, 0.3), inset 0 0 30px rgba(0,0,0,0.8);
+    overflow-y: hidden;
+}
+
+.info-content {
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 420px;
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: 20px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    border: none;
+    box-shadow: none;
+    height: 100%;
+    overflow-y: auto;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);
+}
+
+.info-content::-webkit-scrollbar { width: 4px; }
+.info-content::-webkit-scrollbar-track { background: transparent; }
+.info-content::-webkit-scrollbar-thumb { background: var(--toxic-green); border-radius: 4px; }
+
+.info-content h3 {
+    color: var(--toxic-green);
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    border-left: 3px solid var(--toxic-green);
+    padding-left: 10px;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+}
+.info-content h3:first-child { margin-top: 0; }
+.info-content p { margin-bottom: 16px; color: #f0f0f0; }
+.info-content ul { list-style: none; margin-bottom: 16px; }
+.info-content ul li {
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+    color: #eee;
+}
+.info-content ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--neon-red);
+    font-weight: bold;
+}
+.info-content strong { color: var(--toxic-green); font-weight: bold; }
+
+.info-quote {
+    background: rgba(255, 0, 60, 0.15);
+    border-left: 3px solid var(--neon-red);
+    padding: 16px;
+    font-style: italic;
+    color: #fff;
+    margin: 24px 0;
+    border-radius: 0 4px 4px 0;
+    font-weight: bold;
+    backdrop-filter: blur(4px);
+}
+
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 11px; color: var(--toxic-green); margin-bottom: 6px; display: block; }
+.form-input, .form-select {
+    width: 100%; padding: 12px; background: #000; border: 1px solid #333;
+    color: var(--toxic-green); border-radius: 4px; font-family: inherit; font-size: 14px;
+    outline: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--toxic-green); }
+
+.lang-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 0;
+    background: rgba(5, 5, 5, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 1001;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.lang-switch button {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    transition: all 0.2s;
+}
+.lang-switch button:hover { color: #fff; }
+.lang-switch button.active {
+    color: var(--toxic-green);
+    background: rgba(57, 255, 20, 0.1);
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+}
+
+.feedback-msg {
+    margin-top: 12px;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+}
+.feedback-msg.success { color: var(--neon-cyan); border: 1px solid var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
+.feedback-msg.error { color: var(--neon-red); border: 1px solid var(--neon-red); text-shadow: 0 0 10px rgba(255, 0, 60, 0.5); }
+
+.toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #000; border: 1px solid var(--toxic-green); color: var(--toxic-green);
+    padding: 12px 24px; border-radius: 4px; font-size: 13px; font-weight: bold;
+    opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 1000;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#modal-sr .modal {
+    background-color: #050505;
+    background-image:
+        linear-gradient(rgba(5, 5, 5, 0.4), rgba(5, 5, 5, 0.4)),
+        url('assets/sr.png');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    border: 2px solid var(--toxic-green);
+    padding: 0;
+    max-width: 1100px;
+    width: 95%;
+    height: 600px;
+    box-shadow: 0 0 50px rgba(57, 255, 20, 0.2), inset 0 0 30px rgba(0,0,0,0.8);
+    overflow: hidden;
+}
+
+#modal-sr .modal-close {
+    background: rgba(0,0,0,0.7);
+    border-color: var(--toxic-green);
+    color: var(--toxic-green);
+}
+#modal-sr .modal-close:hover { background: var(--toxic-green); color: #000; }
+
+.sr-text-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    padding: 50px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(to right, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0) 70%);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.sr-title {
+    color: var(--toxic-green);
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    border-left: 4px solid var(--neon-red);
+    padding-left: 15px;
+}
+
+.sr-subtitle {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.sr-instructions {
+    list-style: none;
+    margin-bottom: 35px;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.sr-instructions li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.sr-instructions li::before {
+    content: '⚡';
+    position: absolute;
+    left: 0;
+    color: var(--hazard-yellow);
+    font-size: 16px;
+}
+
+.sr-instructions strong {
+    color: var(--toxic-green);
+}
+
+.btn-vote-action {
+    display: inline-block;
+    background: var(--toxic-green);
+    color: #000;
+    padding: 15px 30px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-radius: 4px;
+    border: 2px solid var(--toxic-green);
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.btn-vote-action:hover {
+    background: #000;
+    color: var(--toxic-green);
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.8);
+    transform: translateY(-2px);
+}
+
+#modal-compra .modal-compra-custom {
+    position: relative;
+    background-color: #050505;
+    background-image: url("assets/fondo_compra.png");
+    background-size: contain;
+    background-position: right center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    border: 1px solid var(--toxic-green);
+    padding: 40px;
+    max-width: 98vw;
+    width: 1350px;
+    height: 75vh;
+    max-height: 700px;
+    box-shadow: 0 0 60px rgba(57, 255, 20, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+#modal-compra .modal-compra-custom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(5, 5, 5, 0.96) 0%,
+        rgba(5, 5, 5, 0.90) 38%,
+        rgba(5, 5, 5, 0.45) 55%,
+        rgba(5, 5, 5, 0) 75%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+#modal-compra .modal-close {
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.compra-content {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    max-width: 480px;
+    padding: 10px 20px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.compra-title {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--toxic-green);
+    text-shadow: 0 0 18px rgba(57, 255, 20, 0.8), 0 2px 8px rgba(0, 0, 0, 0.95);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-left: 4px solid var(--neon-red);
+    padding-left: 14px;
+}
+
+.compra-sub {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #f5f5f5;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+    margin-bottom: 26px;
+}
+
+.compra-sub p { margin-bottom: 14px; }
+.compra-sub strong { color: var(--toxic-green); }
+
+.compra-como {
+    border-left: 2px solid var(--toxic-green);
+    padding-left: 12px;
+    color: #e5e5e5;
+}
+
+.compra-nota {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.btn-abrir-bot {
+    display: inline-block;
+    background: #0088cc;
+    color: #fff;
+    padding: 17px 38px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 24px rgba(0, 136, 204, 0.65);
+    transition: all 0.2s;
+}
+.btn-abrir-bot:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 34px rgba(0, 136, 204, 0.95);
+    color: #fff;
+}
+
+.modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 670px;
+    background-color: var(--bg);
+    background-image: url('assets/bg-modal-wallet.png');
+    background-position: right center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(253, 45, 43, 0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 0 40px rgba(253, 45, 43, 0.25);
+}
+
+.modal-left {
+    position: relative;
+    z-index: 2;
+    width: 52%;
+    padding: 36px 30px;
+    background: linear-gradient(90deg, #000 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-badge {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.modal-title-big {
+    font-size: 46px;
+    line-height: 0.95;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -1px;
+    text-shadow: 0 0 18px rgba(253, 45, 43, 0.45);
+}
+
+.accent { color: var(--red); }
+
+.modal-favorite {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin: 6px 0 4px;
+    line-height: 1.25;
+}
+
+.modal-favorite strong { color: var(--red); }
+
+.modal-desc {
+    color: #d0d0d0;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.modal-desc strong { color: var(--red); }
+
+.btn-download {
+    display: inline-block;
+    width: 50%;
+    max-width: 220px;
+    background: var(--red);
+    color: #000;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-align: center;
+    margin-top: 10px;
+    box-shadow: 0 0 16px rgba(253, 45, 43, 0.45);
+    transition: transform .2s, box-shadow .2s;
+}
+.btn-download:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px rgba(253, 45, 43, 0.8);
+}
+
+#walletModal .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 3;
+    background: transparent;
+    border: none;
+    color: var(--red);
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(253, 45, 43, 0.8);
+}
+
+@media (max-width: 1024px) {
+    #modal-info .modal,
+    #modal-bot .modal {
+        width: 100%;
+        height: 90vh;
+        padding: 40px;
     }
-};
-
-const I18N_DEFAULT = 'es';
-const I18N_STORAGE_KEY = 'caca-lang';
-
-function getCurrentLang() {
-    const saved = localStorage.getItem(I18N_STORAGE_KEY);
-    if (saved && TRANSLATIONS[saved]) return saved;
-    const nav = (navigator.language || 'es').slice(0, 2).toLowerCase();
-    return TRANSLATIONS[nav] ? nav : I18N_DEFAULT;
 }
 
-function t(key, vars) {
-    const lang = getCurrentLang();
-    let str = (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || key;
-    if (vars) {
-        Object.keys(vars).forEach(k => {
-            str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
-        });
+@media (max-width: 900px) {
+    body {
+        background-position: 75% top;
+        background-size: 180% auto;
+        align-items: flex-start;
+        padding: 100px 16px 14px 16px;
+        justify-content: center;
     }
-    return str;
+    .app { max-width: 100%; }
+
+    #modal-notify .modal {
+        background-position: center top;
+        background-size: 120% auto;
+        padding: 30px 20px;
+    }
+    #modal-notify form {
+        margin-top: 200px;
+        padding: 15px;
+        background: rgba(5, 5, 5, 0.6);
+        backdrop-filter: blur(4px);
+        border-radius: 8px;
+    }
+    #modal-notify .modal-title {
+        margin-top: 10px;
+    }
+
+    #modal-info .modal,
+    #modal-bot .modal {
+        background-position: center top;
+        background-size: 120% auto;
+        padding: 20px;
+        width: 100%;
+        height: 90vh;
+    }
+    .info-content {
+        max-width: 100%;
+        background: rgba(5, 5, 5, 0.85);
+        backdrop-filter: blur(4px);
+        margin-top: 220px;
+        height: auto;
+        max-height: calc(90vh - 240px);
+        padding: 16px;
+        border-radius: 8px;
+        text-shadow: none;
+    }
+
+    #modal-sr .modal {
+        height: 85vh;
+        background-position: center top;
+        background-size: cover;
+    }
+    .sr-text-container {
+        width: 100%;
+        height: 60%;
+        top: auto;
+        bottom: 0;
+        padding: 20px 30px;
+        background: linear-gradient(to top, rgba(5, 5, 5, 0.98) 30%, rgba(5, 5, 5, 0) 70%);
+        align-items: center;
+        text-align: center;
+    }
+    .sr-title {
+        font-size: 22px;
+        border-left: none;
+        border-bottom: 3px solid var(--neon-red);
+        padding-left: 0;
+        padding-bottom: 10px;
+    }
+    .sr-instructions { text-align: left; font-size: 13px; margin-bottom: 20px; }
+    .btn-vote-action { width: 100%; text-align: center; padding: 12px; font-size: 16px; }
+
+    #modal-compra .modal-compra-custom {
+        width: 100%;
+        height: 90vh;
+        background-size: 140% auto;
+        background-position: center top;
+        align-items: flex-end;
+        padding: 20px;
+    }
+
+    #modal-compra .modal-compra-custom::before {
+        background: linear-gradient(
+            to top,
+            rgba(5, 5, 5, 0.98) 0%,
+            rgba(5, 5, 5, 0.92) 50%,
+            rgba(5, 5, 5, 0.15) 80%
+        );
+    }
+
+    .compra-content {
+        max-width: 100%;
+        width: 100%;
+        background: rgba(5, 5, 5, 0.75);
+        backdrop-filter: blur(4px);
+        padding: 16px;
+        border-radius: 8px;
+        max-height: 58vh;
+        overflow-y: auto;
+    }
+
+    .compra-title {
+        font-size: 25px;
+        margin-bottom: 14px;
+    }
+
+    .compra-sub {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .btn-abrir-bot {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .lang-switch {
+        top: 12px;
+        right: 12px;
+        font-size: 11px;
+    }
+    .lang-switch button { padding: 6px 10px; }
 }
 
-function applyTranslations() {
-    const lang = getCurrentLang();
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        el.textContent = t(el.getAttribute('data-i18n'));
-    });
-
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-        el.innerHTML = t(el.getAttribute('data-i18n-html'));
-    });
-
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
-    });
-
-    document.querySelectorAll('#lang-switch button').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-    });
-
-    const step2 = document.querySelector('[data-i18n-html="step2.label"]');
-    if (step2 && typeof selectedPrice !== 'undefined') {
-        step2.innerHTML = t('step2.label', {
-            price: '<span id="display-price" style="color:var(--toxic-green); font-size:14px;">' + selectedPrice + ' TRX</span>'
-        });
+@media (max-width: 700px) {
+    .modal-container {
+        flex-direction: column;
+        min-height: auto;
+        background-size: contain;
+        background-position: top center;
+    }
+    .modal-left {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.82);
+        padding: 28px 20px;
+    }
+    .modal-title-big {
+        font-size: 32px;
+    }
+    .modal-favorite {
+        font-size: 17px;
+    }
+    .btn-download {
+        width: 60%;
+        max-width: 200px;
+        align-self: center;
     }
 }
 
-function setLang(lang) {
-    if (!TRANSLATIONS[lang]) return;
-    localStorage.setItem(I18N_STORAGE_KEY, lang);
-    applyTranslations();
+@media (max-width: 500px) {
+    .card { padding: 20px; }
+    .card-header h1 { font-size: 18px; }
+
+    .button-group { flex-direction: column; gap: 8px; }
+    .button-group .btn-bot,
+    .button-group .btn-info,
+    .button-group .btn-sr,
+    .button-group .btn-red,
+    .button-group .btn-vender {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .payment-box { flex-direction: column; text-align: center; }
+    .address-info { width: 100%; }
+    .sr-title { font-size: 18px; }
+    .sr-subtitle { font-size: 14px; }
+    .sr-text-container { padding: 15px; }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('#lang-switch button').forEach(btn => {
-        btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
-    });
-    applyTranslations();
-});
+@media (max-height: 700px) {
+    #modal-sr .modal {
+        height: 90vh;
+    }
+}
+
+
+/* --- ESTILOS MODAL HERRAMIENTAS TRON --- */
+#walletModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+#walletModal.active { display: flex; }
+
+#walletModal .modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 670px;
+    background-color: #050505;
+    background-image: url('assets/bg-modal-wallet.png');
+    background-position: right center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(253, 45, 43, 0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 0 40px rgba(253, 45, 43, 0.25);
+}
+
+#walletModal .modal-left {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    padding: 36px 30px;
+    background: linear-gradient(90deg, #000 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    max-height: 670px;
+    overflow-y: auto;
+}
+
+#walletModal .modal-badge {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#walletModal .modal-title-big {
+    font-size: 46px;
+    line-height: 0.95;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -1px;
+    text-shadow: 0 0 18px rgba(253, 45, 43, 0.45);
+}
+
+#walletModal .accent { color: var(--red); }
+
+#walletModal .modal-favorite {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 4px 0;
+    line-height: 1.25;
+}
+
+#walletModal .modal-favorite strong { color: var(--toxic-green); }
+
+#walletModal .tool-item {
+    border-left: 3px solid var(--toxic-green);
+    padding-left: 12px;
+    margin-top: 4px;
+}
+
+#walletModal .tool-title {
+    color: var(--toxic-green);
+    font-size: 17px;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+}
+
+#walletModal .modal-desc {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0 0 8px 0;
+}
+
+#walletModal .modal-desc strong { color: var(--toxic-green); }
+
+#walletModal .btn-tool {
+    display: inline-block;
+    padding: 9px 20px;
+    font-weight: 900;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform .2s, box-shadow .2s;
+    color: #000;
+}
+#walletModal .btn-tool:hover { transform: scale(1.04); }
+
+/* Botón Rojo (TExplorer) */
+#walletModal .btn-tool.btn-red {
+    background: var(--red);
+    color: #000;
+    border: none;
+    box-shadow: 0 0 16px rgba(253, 45, 43, 0.55);
+}
+#walletModal .btn-tool.btn-red:hover {
+    box-shadow: 0 0 24px rgba(253, 45, 43, 0.9);
+    color: #fff;
+}
+
+/* Botón Violeta (TxGhost) */
+#walletModal .btn-tool.btn-purple {
+    background: var(--neon-violet);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(191, 0, 255, 0.6);
+}
+#walletModal .btn-tool.btn-purple:hover {
+    box-shadow: 0 0 26px rgba(191, 0, 255, 0.95);
+}
+
+/* Botón Verde Neón (Cementerio) */
+#walletModal .btn-tool.btn-dark {
+    background: var(--toxic-green);
+    color: #000;
+    box-shadow: 0 0 16px rgba(57, 255, 20, 0.5);
+}
+#walletModal .btn-tool.btn-dark:hover {
+    box-shadow: 0 0 26px rgba(57, 255, 20, 0.9);
+}
+
+#walletModal .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 10;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-size: 26px;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+#walletModal .modal-close:hover {
+    background: var(--red);
+    color: #000;
+    box-shadow: 0 0 15px rgba(253, 45, 43, 0.8);
+}
+
+@media (max-width: 700px) {
+    #walletModal .modal-container {
+        flex-direction: column;
+        min-height: auto;
+        background-size: contain;
+        background-position: top center;
+    }
+    #walletModal .modal-left {
+        width: 100%;
+        max-height: 85vh;
+        background: rgba(0, 0, 0, 0.85);
+        padding: 24px 18px;
+    }
+    #walletModal .modal-title-big { font-size: 34px; }
+}
