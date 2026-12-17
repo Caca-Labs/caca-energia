@@ -6,6 +6,9 @@ const TRANSLATIONS = {
         "avail.offline": "OFFLINE",
         "avail.energy_prefix": "⚡ ",
         "avail.energy_suffix": " ENERGY",
+	"btn.vender": "⚡ Vender energía",
+	"btn.tools": "🔥 HERRAMIENTAS TRON",
+
 
         "header.title": "COMPRAR ENERGÍA TRON",
         "header.subtitle": "Envía el monto exacto, luego notifica el pago.<br>La energía se envía a tu wallet.",
@@ -98,13 +101,15 @@ const TRANSLATIONS = {
         "avail.offline": "OFFLINE",
         "avail.energy_prefix": "⚡ ",
         "avail.energy_suffix": " ENERGY",
+	"btn.vender": "⚡ Sell energy",
+	"btn.tools": "🔥 TRON TOOLS",
 
         "header.title": "BUY TRON ENERGY",
         "header.subtitle": "Send the exact amount, then notify the payment.<br>Energy is sent to your wallet.",
 
         "step1.label": "1. Select the package:",
         "step1.pkg65": "1 send ≈65K ⚡",
-        "step1.pkg131": "2 sends ≈131K ⚡",
+        "step1.pkg131": "2 send ≈131K ⚡",
         "step1.price_3": "3 TRX (15 min)",
         "step1.price_6": "6 TRX (15 min)",
 
