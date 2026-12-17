@@ -223,26 +223,26 @@
         <button class="modal-close" onclick="closeModal('compra')">✕</button>
 
         <div class="compra-content">
-            <h2 class="compra-title">VENDÉ TU ENERGÍA</h2>
+            <h2 class="compra-title" data-i18n="compra.title">VENDÉ TU ENERGÍA</h2>
 
             <div class="compra-sub">
-                <p>Pagamos <strong>15.0 sun</strong> por unidad de energía.<br>
+                <p data-i18n-html="compra.p1">Pagamos <strong>15.0 sun</strong> por unidad de energía.<br>
                 Mínimo para operar: <strong>200.000</strong>.<br>
                 Si tenés más, <strong>te compramos toda la energía que puedas delegar</strong>.<br>
                 Pago calculado por <strong>30 minutos</strong> de uso.</p>
 
-                <p class="compra-como"><strong>Cómo funciona:</strong><br>
+                <p class="compra-como" data-i18n-html="compra.p2"><strong>Cómo funciona:</strong><br>
                 - Poné tu wallet TRON.<br>
                 - Analizamos cuánta energía podés delegar.<br>
                 - Te decimos cuánto te pagamos por toda tu energía.<br>
                 - Delegás la energía a nuestra wallet y tocás <strong>Ya realicé la delegación</strong>.</p>
 
-                <p class="compra-nota">Tenés <strong>10 minutos</strong> para completar toda la operación.<br>
+                <p class="compra-nota" data-i18n-html="compra.p3">Tenés <strong>10 minutos</strong> para completar toda la operación.<br>
                 <strong>Importante:</strong> cada wallet puede vender una vez cada 24h.<br>
                 El pago se envía a la misma wallet que pusiste.</p>
             </div>
 
-            <a href="https://t.me/tronenergyp2p_bot" target="_blank" class="btn-abrir-bot">
+            <a href="https://t.me/tronenergyp2p_bot" target="_blank" class="btn-abrir-bot" data-i18n="compra.btn">
                 🤖 Abrir Bot
             </a>
         </div>
@@ -252,44 +252,43 @@
 <div id="walletModal" class="modal-overlay">
   <div class="modal-container">
     <div class="modal-left">
-      <span class="modal-badge">ECOSISTEMA TRON</span>
+      <span class="modal-badge" data-i18n="tools.badge">ECOSISTEMA TRON</span>
       
-      <h2 class="modal-title-big">
+      <h2 class="modal-title-big" data-i18n-html="tools.title">
         HERRAMIENTAS<br>
         <span class="accent">TRON</span>
       </h2>
       
-      <p class="modal-favorite">
+      <p class="modal-favorite" data-i18n-html="tools.fav">
         Caja de herramientas para la <strong>red TRON</strong>.
       </p>
 
       <div class="tool-item">
-        <h3 class="tool-title">TExplorer</h3>
-        <p class="modal-desc">
-          Un explorador de bloques independiente. Rastreá transacciones y bloques sin depender de los exploradores tradicionales.
+        <h3 class="tool-title" data-i18n="tools.t1_title">TExplorer</h3>
+        <p class="modal-desc" data-i18n="tools.t1_desc">
+          Un explorador de bloques independiente. Rastrea transacciones y bloques sin depender de los exploradores tradicionales.
         </p>
-        <a href="https://carover0.github.io/pagina/texplorer" target="_blank" rel="noopener" class="btn-tool btn-red">
+        <a href="https://carover0.github.io/pagina/texplorer" target="_blank" rel="noopener" class="btn-tool btn-red" data-i18n="tools.t1_btn">
           ABRIR TEXPLORER
         </a>
       </div>
 
       <div class="tool-item">
-        <h3 class="tool-title">TxGhost</h3>
-        <p class="modal-desc">
-          Monitor TRC20 para el toque <strong>BRST</strong>. Seguimiento en tiempo real de movimientos y alertas fantasmas.
+        <h3 class="tool-title" data-i18n="tools.t2_title">TxGhost</h3>
+        <p class="modal-desc" data-i18n-html="tools.t2_desc">
+          Monitor TRC20 para <strong>BRST</strong>. Seguimiento en tiempo real de movimientos, alertas para la comunidad de brutus.finance.
         </p>
-        <a href="https://carover0.github.io/pagina/txghost" target="_blank" rel="noopener" class="btn-tool btn-purple">
+        <a href="https://carover0.github.io/pagina/txghost" target="_blank" rel="noopener" class="btn-tool btn-purple" data-i18n="tools.t2_btn">
           ABRIR TXGHOST
         </a>
       </div>
 
-      <!-- Herramienta 3: Cementerio de Estables -->
       <div class="tool-item">
-        <h3 class="tool-title">Cementerio de Estables</h3>
-        <p class="modal-desc">
-          Analiza si una dirección de TRON está bloqueada por Tether. Verificá el estado antes de mover fondos.
+        <h3 class="tool-title" data-i18n="tools.t3_title">Cementerio de Estables</h3>
+        <p class="modal-desc" data-i18n="tools.t3_desc">
+          Analiza si una dirección de TRON está bloqueada por Tether. Verifica el estado antes de mover fondos.
         </p>
-        <a href="https://carover0.github.io/pagina/cementerio" target="_blank" rel="noopener" class="btn-tool btn-dark">
+        <a href="https://carover0.github.io/pagina/cementerio" target="_blank" rel="noopener" class="btn-tool btn-dark" data-i18n="tools.t3_btn">
           ABRIR CEMENTERIO
         </a>
       </div>
