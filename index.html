@@ -68,11 +68,10 @@
 <div class="button-group">
     <button class="btn-bot" onclick="openModal('bot')" data-i18n="btn.bot">🤖 Bot</button>
     <button class="btn-info" onclick="openModal('info')" data-i18n="btn.info">¿Qué es CACA-ENERGIA?</button>
-    <button class="btn-vender" onclick="openModal('compra')">⚡ Vender energía</button>
-    <button class="btn-red" id="openWalletModal">🔥 TRONSCHOOL WALLET</button>
+    <button class="btn-vender" onclick="openModal('compra')" data-i18n="btn.vender">⚡ Vender energía</button>
+    <button class="btn-red" id="openWalletModal" data-i18n="btn.tools">🛠 HERRAMIENTAS TRON</button>
     <button class="btn-sr" onclick="openModal('sr')" data-i18n="btn.sr">Super Representante</button>
 </div>
-
 
     </div>
 
@@ -253,29 +252,47 @@
 <div id="walletModal" class="modal-overlay">
   <div class="modal-container">
     <div class="modal-left">
-      <span class="modal-badge">TRONSCHOOL WALLET</span>
+      <span class="modal-badge">ECOSISTEMA TRON</span>
       
       <h2 class="modal-title-big">
-        TRONSCHOOL<br>
-        <span class="accent">WALLET</span>
+        HERRAMIENTAS<br>
+        <span class="accent">TRON</span>
       </h2>
       
       <p class="modal-favorite">
-        Es nuestra favorita para la <strong>red TRON</strong>.
+        Caja de herramientas para la <strong>red TRON</strong>.
       </p>
 
-      <p class="modal-desc">
-        Puro estilo cypherpunk y <strong>caca energía</strong> al máximo.
-      </p>
+      <div class="tool-item">
+        <h3 class="tool-title">TExplorer</h3>
+        <p class="modal-desc">
+          Un explorador de bloques independiente. Rastreá transacciones y bloques sin depender de los exploradores tradicionales.
+        </p>
+        <a href="https://carover0.github.io/pagina/texplorer" target="_blank" rel="noopener" class="btn-tool btn-red">
+          ABRIR TEXPLORER
+        </a>
+      </div>
 
-      <p class="modal-desc">
-        Mové TRON rápido, seguro y sin intermediarios.<br>
-        Hecha para los que no piden permiso.
-      </p>
+      <div class="tool-item">
+        <h3 class="tool-title">TxGhost</h3>
+        <p class="modal-desc">
+          Monitor TRC20 para el toque <strong>BRST</strong>. Seguimiento en tiempo real de movimientos y alertas fantasmas.
+        </p>
+        <a href="https://carover0.github.io/pagina/txghost" target="_blank" rel="noopener" class="btn-tool btn-purple">
+          ABRIR TXGHOST
+        </a>
+      </div>
 
-      <a href="https://github.com/Schoolonchain/tron-school-wallet/releases/tag/v0.9" download class="btn-download">
-        DESCARGAR APK
-      </a>
+      <!-- Herramienta 3: Cementerio de Estables -->
+      <div class="tool-item">
+        <h3 class="tool-title">Cementerio de Estables</h3>
+        <p class="modal-desc">
+          Analiza si una dirección de TRON está bloqueada por Tether. Verificá el estado antes de mover fondos.
+        </p>
+        <a href="https://carover0.github.io/pagina/cementerio" target="_blank" rel="noopener" class="btn-tool btn-dark">
+          ABRIR CEMENTERIO
+        </a>
+      </div>
     </div>
 
     <button class="modal-close" id="closeWalletModal">&times;</button>
@@ -310,5 +327,7 @@
 
     <script src="i18n.js"></script>
     <script src="script.js"></script>
+
+
 </body>
 </html>
