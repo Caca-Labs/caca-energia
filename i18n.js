@@ -10,6 +10,25 @@ const TRANSLATIONS = {
 	"btn.tools": "🔥 HERRAMIENTAS TRON",
 
 
+	"compra.title": "VENDÉ TU ENERGÍA",
+	"compra.p1": "Pagamos <strong>15.0 sun</strong> por unidad de energía.<br>Mínimo para operar: 	<strong>200.000</strong>.<br>Si tenés más, <strong>te compramos toda la energía que puedas 	delegar</strong>.<br>Pago calculado por <strong>30 minutos</strong> de uso.",
+	"compra.p2": "<strong>Cómo funciona:</strong><br>- Poné tu wallet TRON.<br>- Analizamos cuánta energía podés 	delegar.<br>- Te decimos cuánto te pagamos por toda tu energía.<br>- Delegás la energía a nuestra wallet y 	tocás <strong>Ya realicé la delegación</strong>.",
+	"compra.p3": "Tenés <strong>10 minutos</strong> para completar toda la operación.<br><strong>	Importante:</strong> cada wallet puede vender una vez cada 24h.<br>El pago se envía a la misma wallet que 	pusiste.",
+	"compra.btn": "🤖 Abrir Bot",
+
+	"tools.badge": "ECOSISTEMA TRON",
+	"tools.title": "HERRAMIENTAS<br><span class=\"accent\">TRON</span>",
+	"tools.fav": "Caja de herramientas para la <strong>red TRON</strong>.",
+	"tools.t1_title": "TExplorer",
+	"tools.t1_desc": "Un explorador de bloques independiente. Rastrea transacciones y bloques sin depender de los 	exploradores tradicionales.",
+	"tools.t1_btn": "ABRIR TEXPLORER",
+	"tools.t2_title": "TxGhost",
+	"tools.t2_desc": "Monitor TRC20 para <strong>BRST</strong>. Seguimiento en tiempo real de movimientos, 	alertas para la comunidad de brutus.finance.",
+	"tools.t2_btn": "ABRIR TXGHOST",
+	"tools.t3_title": "Cementerio de Estables",
+	"tools.t3_desc": "Analiza si una dirección de TRON está bloqueada por Tether. Verifica el estado antes de 	mover fondos.",
+	"tools.t3_btn": "ABRIR CEMENTERIO",
+
         "header.title": "COMPRAR ENERGÍA TRON",
         "header.subtitle": "Envía el monto exacto, luego notifica el pago.<br>La energía se envía a tu wallet.",
 
@@ -103,6 +122,26 @@ const TRANSLATIONS = {
         "avail.energy_suffix": " ENERGY",
 	"btn.vender": "⚡ Sell energy",
 	"btn.tools": "🔥 TRON TOOLS",
+
+
+	"compra.title": "SELL YOUR ENERGY",
+	"compra.p1": "We pay <strong>15.0 sun</strong> per energy unit.<br>Minimum to operate: 	<strong>200,000</strong>.<br>If you have more, <strong>we buy all the energy you can delegate</strong>.<br>Payment calculated for <strong>30 minutes</strong> of use.",
+	"compra.p2": "<strong>How it works:</strong><br>- Enter your TRON wallet.<br>- We analyze how much energy you can delegate.<br>- We tell you how much we pay for all your energy.<br>- Delegate the energy to our wallet and tap <strong>I've completed the delegation</strong>.",
+	"compra.p3": "You have <strong>10 minutes</strong> to complete the whole operation.<br><strong>Important:</strong> each wallet can sell once every 24h.<br>Payment is sent to the same wallet you entered.",
+	"compra.btn": "🤖 Open Bot",
+
+	"tools.badge": "TRON ECOSYSTEM",
+	"tools.title": "TRON<br><span class=\"accent\">TOOLS</span>",
+	"tools.fav": "Toolbox for the <strong>TRON network</strong>.",
+	"tools.t1_title": "TExplorer",
+	"tools.t1_desc": "An independent block explorer. Track transactions and blocks without relying on traditional explorers.",
+	"tools.t1_btn": "OPEN TEXPLORER",
+	"tools.t2_title": "TxGhost",
+	"tools.t2_desc": "TRC20 monitor for <strong>BRST</strong>. Real-time tracking of movements, alerts for the 	brutus.finance community.",
+	"tools.t2_btn": "OPEN TXGHOST",
+	"tools.t3_title": "Stablecoin Graveyard",
+	"tools.t3_desc": "Checks if a TRON address is blocked by Tether. Verify status before moving funds.",
+	"tools.t3_btn": "OPEN GRAVEYARD",
 
         "header.title": "BUY TRON ENERGY",
         "header.subtitle": "Send the exact amount, then notify the payment.<br>Energy is sent to your wallet.",
