@@ -1138,3 +1138,191 @@ body {
         height: 90vh;
     }
 }
+
+
+/* --- ESTILOS MODAL HERRAMIENTAS TRON --- */
+#walletModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+#walletModal.active { display: flex; }
+
+#walletModal .modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 670px;
+    background-color: #050505;
+    background-image: url('assets/bg-modal-wallet.png');
+    background-position: right center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(253, 45, 43, 0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 0 40px rgba(253, 45, 43, 0.25);
+}
+
+#walletModal .modal-left {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    padding: 36px 30px;
+    background: linear-gradient(90deg, #000 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    max-height: 670px;
+    overflow-y: auto;
+}
+
+#walletModal .modal-badge {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#walletModal .modal-title-big {
+    font-size: 46px;
+    line-height: 0.95;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -1px;
+    text-shadow: 0 0 18px rgba(253, 45, 43, 0.45);
+}
+
+#walletModal .accent { color: var(--red); }
+
+#walletModal .modal-favorite {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 4px 0;
+    line-height: 1.25;
+}
+
+#walletModal .modal-favorite strong { color: var(--toxic-green); }
+
+#walletModal .tool-item {
+    border-left: 3px solid var(--toxic-green);
+    padding-left: 12px;
+    margin-top: 4px;
+}
+
+#walletModal .tool-title {
+    color: var(--toxic-green);
+    font-size: 17px;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+}
+
+#walletModal .modal-desc {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0 0 8px 0;
+}
+
+#walletModal .modal-desc strong { color: var(--toxic-green); }
+
+#walletModal .btn-tool {
+    display: inline-block;
+    padding: 9px 20px;
+    font-weight: 900;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform .2s, box-shadow .2s;
+    color: #000;
+}
+#walletModal .btn-tool:hover { transform: scale(1.04); }
+
+/* Botón Rojo (TExplorer) */
+#walletModal .btn-tool.btn-red {
+    background: var(--red);
+    color: #000;
+    border: none;
+    box-shadow: 0 0 16px rgba(253, 45, 43, 0.55);
+}
+#walletModal .btn-tool.btn-red:hover {
+    box-shadow: 0 0 24px rgba(253, 45, 43, 0.9);
+    color: #fff;
+}
+
+/* Botón Violeta (TxGhost) */
+#walletModal .btn-tool.btn-purple {
+    background: var(--neon-violet);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(191, 0, 255, 0.6);
+}
+#walletModal .btn-tool.btn-purple:hover {
+    box-shadow: 0 0 26px rgba(191, 0, 255, 0.95);
+}
+
+/* Botón Verde Neón (Cementerio) */
+#walletModal .btn-tool.btn-dark {
+    background: var(--toxic-green);
+    color: #000;
+    box-shadow: 0 0 16px rgba(57, 255, 20, 0.5);
+}
+#walletModal .btn-tool.btn-dark:hover {
+    box-shadow: 0 0 26px rgba(57, 255, 20, 0.9);
+}
+
+#walletModal .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 10;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-size: 26px;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+#walletModal .modal-close:hover {
+    background: var(--red);
+    color: #000;
+    box-shadow: 0 0 15px rgba(253, 45, 43, 0.8);
+}
+
+@media (max-width: 700px) {
+    #walletModal .modal-container {
+        flex-direction: column;
+        min-height: auto;
+        background-size: contain;
+        background-position: top center;
+    }
+    #walletModal .modal-left {
+        width: 100%;
+        max-height: 85vh;
+        background: rgba(0, 0, 0, 0.85);
+        padding: 24px 18px;
+    }
+    #walletModal .modal-title-big { font-size: 34px; }
+}
