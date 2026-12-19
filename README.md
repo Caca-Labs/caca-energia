@@ -1,55 +1,142 @@
-CACA-ENERGÍA — API DE INTEGRACIÓN
+# CACA-ENERGÍA — API DE INTEGRACIÓN
 
-Base URL: https://carover0.xyz/api/tron/caca
-Header obligatorio en todas las peticiones: X-API-Key: <tu_api_key>
+API para integrar compras automáticas de energía TRON mediante depósitos detectados directamente en la blockchain.
 
-La API key va siempre en el header X-API-Key, nunca en el body ni en la URL.
+## Información general
 
-1) STOCK
+| Parámetro | Valor |
+|---|---|
+| **Base URL** | `https://carover0.xyz/api/tron/caca` |
+| **Autenticación** | API Key |
+| **Header obligatorio** | `X-API-Key` |
+| **Duración de delegación** | 15 minutos |
+| **Red** | TRON |
 
+Todas las peticiones deben incluir el siguiente header:
+
+```http
+X-API-Key: <tu_api_key>
+```
+
+**Importante:** la API Key debe enviarse siempre en el header `X-API-Key`. Nunca debe incluirse en el body ni en la URL.
+
+---
+
+## 1. STOCK
+
+Permite consultar los paquetes disponibles, sus precios y el stock actual de energía.
+
+**Endpoint**
+
+```http
 POST /integrator.php?action=stock
-Sin body.
+```
 
-Devuelve JSON con los paquetes disponibles y el stock actual:
+**Body:** no requiere body.
 
+### Respuesta
+
+```json
 {
   "ok": true,
   "duration_key": "15min",
   "duration_minutes": 15,
   "deposit_address": "TW5qSKi495QJRQWz8UBNWdgLkUQgiHd3KD",
   "packages": [
-    { "tier": 65000, "energy": 65000, "price_trx": 3, "available": true },
-    { "tier": 131000, "energy": 131000, "price_trx": 6, "available": true }
+    {
+      "tier": 65000,
+      "energy": 65000,
+      "price_trx": 3,
+      "available": true
+    },
+    {
+      "tier": 131000,
+      "energy": 131000,
+      "price_trx": 6,
+      "available": true
+    }
   ],
   "available_total": 2661857
 }
+```
 
-Campos:
-- tier: unidades de energía que recibe el usuario.
-- price_trx: monto exacto en TRX que debe enviar el usuario.
-- available: si hay stock suficiente para ese paquete.
-- deposit_address: dirección a la que se envía el pago.
-- available_total: stock total disponible para la duración de 15 minutos.
+### Descripción de campos
 
-2) COMPRA
+| Campo | Descripción |
+|---|---|
+| `ok` | Indica si la consulta fue exitosa. |
+| `duration_key` | Identificador de la duración del servicio. |
+| `duration_minutes` | Duración de la delegación en minutos. |
+| `deposit_address` | Dirección TRON donde debe enviarse el pago. |
+| `packages` | Lista de paquetes disponibles. |
+| `tier` | Unidades de energía que recibe el usuario. |
+| `energy` | Cantidad de energía del paquete. |
+| `price_trx` | Importe exacto que debe enviarse en TRX. |
+| `available` | Indica si existe stock suficiente para ese paquete. |
+| `available_total` | Stock total disponible para la duración indicada. |
 
-El usuario envía el monto exacto en TRX (price_trx) a deposit_address, desde la wallet que desea que reciba la energía.
+---
 
-Paquete 65K -> 3 TRX
-Paquete 131K -> 6 TRX
+## 2. COMPRA AUTOMÁTICA
 
-No es necesario notificar el pago ni enviar el txid. El sistema detecta el depósito automáticamente, confirma la transacción en la blockchain y delega la energía a la wallet que envió el pago.
+El sistema procesa las compras automáticamente mediante la detección de depósitos en la blockchain de TRON.
 
-El precio en TRX (3 o 6) es el precio de venta definido por el operador del servicio. El sistema solo necesita que el depósito coincida con uno de los paquetes publicados en action=stock. El margen entre el precio de venta y el costo operativo es decisión del operador y no se expone en la API.
+**No es necesario enviar una petición adicional para iniciar la compra.**
 
-3) ESTADO (OPCIONAL)
+### Procedimiento
 
+1. Consultar los paquetes disponibles mediante `action=stock`.
+2. Seleccionar el paquete deseado.
+3. Enviar el importe exacto en TRX a la dirección `deposit_address`.
+4. Realizar el pago desde la wallet que recibirá la energía.
+5. El sistema detectará automáticamente el depósito.
+6. Una vez confirmada la transacción en la blockchain, se procesará la delegación de energía.
+
+### Paquetes disponibles
+
+| Paquete | Energía | Precio |
+|---|---:|---:|
+| 65K | 65.000 | 3 TRX |
+| 131K | 131.000 | 6 TRX |
+
+### Reglas de compra
+
+- El importe debe coincidir con uno de los paquetes publicados por `action=stock`.
+- Los pagos inferiores al importe mínimo correspondiente se ignoran.
+- Los pagos superiores se redondean al paquete correspondiente.
+- No es necesario notificar el pago.
+- No es necesario enviar el TXID.
+- El sistema identifica automáticamente la wallet de origen del depósito.
+
+### Modelo comercial
+
+Los precios publicados en `price_trx` son los precios de venta definidos por el operador del servicio.
+
+El sistema únicamente necesita identificar un depósito que coincida con alguno de los paquetes publicados.
+
+El margen entre el precio de venta y el costo operativo es una decisión exclusiva del operador y no se expone mediante la API.
+
+---
+
+## 3. ESTADO DE LAS ÓRDENES (OPCIONAL)
+
+Permite consultar el estado de las órdenes mediante un TXID o una dirección de wallet.
+
+### Consulta por TXID
+
+```http
 GET /integrator.php?action=estado&txid=<txid>
-o
+```
+
+### Consulta por wallet
+
+```http
 GET /integrator.php?action=estado&wallet=<T...>
+```
 
-Devuelve el estado de las órdenes asociadas:
+### Respuesta
 
+```json
 {
   "ok": true,
   "orders": [
@@ -65,31 +152,79 @@ Devuelve el estado de las órdenes asociadas:
     }
   ]
 }
+```
 
-Estados posibles: pending_payment, pagado, completed, pago_fallido, api_fallida, api_invalida.
+### Descripción de campos
 
-NOTAS
+| Campo | Descripción |
+|---|---|
+| `id` | Identificador único de la orden. |
+| `wallet` | Wallet que realizó el depósito y recibe la energía. |
+| `tier` | Paquete de energía adquirido. |
+| `txid` | TXID del pago recibido. |
+| `status` | Estado actual de la orden. |
+| `delegation_tx` | TXID de la transacción de delegación. |
+| `created_at` | Fecha de creación (Unix timestamp). |
+| `updated_at` | Fecha de última actualización (Unix timestamp). |
 
-- La API key va siempre en el header X-API-Key, nunca en el body ni en la URL.
-- El monto debe ser exacto (3 o 6 TRX). Montos inferiores se ignoran; montos superiores se redondean al paquete correspondiente.
-- La energía se delega a la wallet que envía el pago. Si el pago se envía desde un exchange, la energía se delega al exchange.
-- El servicio escanea la cadena cada 15 segundos. La delegación puede tardar unos segundos adicionales en reflejarse.
-- La duración de la delegación es de 15 minutos.
+### Estados posibles
 
+| Estado | Descripción |
+|---|---|
+| `pending_payment` | Orden pendiente de pago. |
+| `pagado` | Pago detectado y registrado. |
+| `completed` | Delegación completada correctamente. |
+| `pago_fallido` | Error durante el procesamiento del pago. |
+| `api_fallida` | Fallo durante la ejecución de la API. |
+| `api_invalida` | Error de validación de la API. |
 
+---
 
+## 4. CONSIDERACIONES IMPORTANTES
 
-<!--
-**caca-energia/caca-energia** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Seguridad
 
-Here are some ideas to get you started:
+- Todas las peticiones deben incluir una API Key válida.
+- La API Key debe enviarse exclusivamente mediante el header `X-API-Key`.
+- Nunca publiques tu API Key en repositorios, código frontend o URLs.
+- No compartas tus credenciales con terceros.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Wallet de origen
+
+La energía se delega a la wallet que realiza el depósito.
+
+**Atención:** si el pago se envía desde una cuenta de exchange, la energía se delegará a la dirección del exchange, no necesariamente a la wallet personal del usuario.
+
+Para garantizar que la energía llegue al destino correcto, el pago debe realizarse desde la wallet que desea recibir la delegación.
+
+### Procesamiento
+
+- El sistema escanea la blockchain cada 15 segundos.
+- La detección del depósito es automática.
+- La transacción debe confirmarse en la blockchain.
+- La delegación puede tardar unos segundos adicionales en reflejarse.
+
+### Duración
+
+La duración de cada delegación es de **15 minutos**.
+
+---
+
+## 5. RESUMEN DE INTEGRACIÓN
+
+| Característica | Detalle |
+|---|---|
+| Consulta de stock | `POST action=stock` |
+| Compra | Depósito automático en TRX |
+| Consulta de estado | `GET action=estado` |
+| Notificación de pago | No requerida |
+| Envío de TXID | No requerido para comprar |
+| Identificación del comprador | Wallet de origen |
+| Tiempo de escaneo | 15 segundos |
+| Duración de energía | 15 minutos |
+| Paquetes | 65K / 131K |
+| Precios | 3 / 6 TRX |
+
+**CACA-ENERGÍA**
+
+Infraestructura y herramientas para operar con energía TRON.
