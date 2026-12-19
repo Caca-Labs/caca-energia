@@ -185,7 +185,7 @@ body {
     border-top: 1px dashed rgba(57, 255, 20, 0.3);
 }
 
-.btn-bot, .btn-info {
+.btn-action {
     flex: 1 1 calc(50% - 5px);
     padding: 12px;
     border-radius: 6px;
@@ -200,12 +200,13 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    border: 1px solid currentColor;
 }
 
+/* ===== MODIFICADORES: SOLO COLOR ===== */
 .btn-bot {
     background: rgba(0, 136, 204, 0.1);
     color: #0088cc;
-    border: 1px solid #0088cc;
 }
 .btn-bot:hover {
     background: rgba(0, 136, 204, 0.2);
@@ -216,7 +217,6 @@ body {
 .btn-info {
     background: rgba(0, 0, 0, 0.4);
     color: var(--text-dim);
-    border: 1px dashed #444;
 }
 .btn-info:hover {
     color: var(--toxic-green);
@@ -225,23 +225,8 @@ body {
 }
 
 .btn-sr {
-    flex: 1 1 calc(50% - 5px);
-    padding: 12px;
     background: rgba(160, 32, 240, 0.1);
     color: #d8b4fe;
-    border: 1px dashed #a020f0;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.2s;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
 }
 .btn-sr:hover {
     background: rgba(160, 32, 240, 0.2);
@@ -251,23 +236,8 @@ body {
 }
 
 .btn-red {
-    flex: 1 1 calc(50% - 5px);
-    padding: 12px;
     background: rgba(253, 45, 43, 0.08);
     color: var(--red);
-    border: 1px solid var(--red);
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.2s;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
 }
 .btn-red:hover {
     background: rgba(253, 45, 43, 0.2);
@@ -756,7 +726,7 @@ body {
     width: 100%;
     max-width: 1180px;
     min-height: 670px;
-    background-color: var(--bg);
+    background-color: var(--dark-bg);
     background-image: url('assets/bg-modal-wallet.png');
     background-position: right center;
     background-size: contain;
@@ -877,9 +847,17 @@ body {
     .app { max-width: 100%; }
 
     #modal-info .modal,
-    #modal-bot .modal {
+    #modal-bot .modal,
+    #modal-sr .modal,
+    #modal-compra .modal-compra-custom,
+    #walletModal .modal-container {
         background-position: center top;
         background-size: 120% auto;
+        background-repeat: no-repeat;
+    }
+
+    #modal-info .modal,
+    #modal-bot .modal {
         padding: 20px;
         width: 100%;
         height: 90vh;
@@ -898,7 +876,6 @@ body {
 
     #modal-sr .modal {
         height: 85vh;
-        background-position: center top;
         background-size: cover;
     }
     .sr-text-container {
@@ -921,11 +898,10 @@ body {
     .sr-instructions { text-align: left; font-size: 13px; margin-bottom: 20px; }
     .btn-vote-action { width: 100%; text-align: center; padding: 12px; font-size: 16px; }
 
+    /* Compra: fondo con 120% auto ya aplicado arriba; ajustamos layout */
     #modal-compra .modal-compra-custom {
         width: 100%;
         height: 90vh;
-        background-size: 140% auto;
-        background-position: center top;
         align-items: flex-end;
         padding: 20px;
     }
@@ -967,6 +943,19 @@ body {
         font-size: 16px;
     }
 
+    /* Wallet: fondo unificado arriba; ajustamos layout */
+    #walletModal .modal-container {
+        flex-direction: column;
+        min-height: auto;
+    }
+    #walletModal .modal-left {
+        width: 100%;
+        max-height: 85vh;
+        background: rgba(0, 0, 0, 0.85);
+        padding: 24px 18px;
+    }
+    #walletModal .modal-title-big { font-size: 34px; }
+
     .lang-switch {
         top: 12px;
         right: 12px;
@@ -987,12 +976,8 @@ body {
         background: rgba(0, 0, 0, 0.82);
         padding: 28px 20px;
     }
-    .modal-title-big {
-        font-size: 32px;
-    }
-    .modal-favorite {
-        font-size: 17px;
-    }
+    .modal-title-big { font-size: 32px; }
+    .modal-favorite { font-size: 17px; }
     .btn-download {
         width: 60%;
         max-width: 200px;
@@ -1005,10 +990,7 @@ body {
     .card-header h1 { font-size: 18px; }
 
     .button-group { flex-direction: column; gap: 8px; }
-    .button-group .btn-bot,
-    .button-group .btn-info,
-    .button-group .btn-sr,
-    .button-group .btn-red,
+    .button-group .btn-action,
     .button-group .btn-vender {
         width: 100%;
         flex: 1 1 100%;
@@ -1022,13 +1004,10 @@ body {
 }
 
 @media (max-height: 700px) {
-    #modal-sr .modal {
-        height: 90vh;
-    }
+    #modal-sr .modal { height: 90vh; }
 }
 
-
-/* --- ESTILOS MODAL HERRAMIENTAS TRON --- */
+/* ===== MODAL HERRAMIENTAS TRON ===== */
 #walletModal {
     display: none;
     position: fixed;
@@ -1139,14 +1118,13 @@ body {
     letter-spacing: 1px;
     transition: transform .2s, box-shadow .2s;
     color: #000;
+    border: none;
 }
 #walletModal .btn-tool:hover { transform: scale(1.04); }
 
-/* Botón Rojo (TExplorer) */
 #walletModal .btn-tool.btn-red {
     background: var(--red);
     color: #000;
-    border: none;
     box-shadow: 0 0 16px rgba(253, 45, 43, 0.55);
 }
 #walletModal .btn-tool.btn-red:hover {
@@ -1154,7 +1132,6 @@ body {
     color: #fff;
 }
 
-/* Botón Violeta (TxGhost) */
 #walletModal .btn-tool.btn-purple {
     background: var(--neon-violet);
     color: #fff;
@@ -1164,7 +1141,6 @@ body {
     box-shadow: 0 0 26px rgba(191, 0, 255, 0.95);
 }
 
-/* Botón Verde Neón (Cementerio) */
 #walletModal .btn-tool.btn-dark {
     background: var(--toxic-green);
     color: #000;
