@@ -176,24 +176,6 @@ body {
 }
 .btn-copy:hover { background: rgba(57,255,20,0.1); }
 
-.btn-notify {
-    width: 100%;
-    padding: 16px;
-    background: var(--neon-red);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: bold;
-    font-size: 16px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: all 0.2s;
-    box-shadow: 0 0 20px rgba(255, 0, 60, 0.3);
-}
-.btn-notify:hover { background: #ff1a53; box-shadow: 0 0 30px rgba(255, 0, 60, 0.6); }
-
 .button-group {
     display: flex;
     flex-wrap: wrap;
@@ -404,62 +386,6 @@ body {
     text-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
 }
 
-#modal-notify .modal {
-    background-color: #050505;
-    background-image: url('assets/consola.png');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    border-radius: 8px;
-    border: 1px solid var(--neon-red);
-    padding: 60px 50px;
-    max-width: 1000px;
-    width: 95%;
-    min-height: 600px;
-    position: relative;
-    box-shadow: 0 0 80px rgba(255, 0, 60, 0.4), inset 0 0 40px rgba(0,0,0,0.9);
-    max-height: 90vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#modal-notify form {
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-    background: transparent;
-    padding: 30px;
-    border-radius: 8px;
-    border: none;
-    backdrop-filter: none;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);
-}
-
-#modal-notify .form-input {
-    background: rgba(0, 0, 0, 0.85);
-    padding: 15px;
-    font-size: 15px;
-}
-
-#modal-notify .modal-title {
-    text-align: center;
-    border-bottom: 1px solid rgba(57, 255, 20, 0.3);
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-    font-size: 20px;
-    text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(57, 255, 20, 0.5);
-}
-
-#modal-notify .modal-close {
-    top: 30px;
-    right: 30px;
-    width: 44px;
-    height: 44px;
-    font-size: 28px;
-}
-
 #modal-info .modal {
     background-color: #050505;
     background-image:
@@ -560,15 +486,6 @@ body {
     backdrop-filter: blur(4px);
 }
 
-.form-group { margin-bottom: 16px; }
-.form-label { font-size: 11px; color: var(--toxic-green); margin-bottom: 6px; display: block; }
-.form-input, .form-select {
-    width: 100%; padding: 12px; background: #000; border: 1px solid #333;
-    color: var(--toxic-green); border-radius: 4px; font-family: inherit; font-size: 14px;
-    outline: none;
-}
-.form-input:focus, .form-select:focus { border-color: var(--toxic-green); }
-
 .lang-switch {
     position: fixed;
     top: 20px;
@@ -605,19 +522,6 @@ body {
     background: rgba(57, 255, 20, 0.1);
     text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
 }
-
-.feedback-msg {
-    margin-top: 12px;
-    font-size: 13px;
-    text-align: center;
-    padding: 10px;
-    border-radius: 4px;
-    font-weight: bold;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(4px);
-}
-.feedback-msg.success { color: var(--neon-cyan); border: 1px solid var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
-.feedback-msg.error { color: var(--neon-red); border: 1px solid var(--neon-red); text-shadow: 0 0 10px rgba(255, 0, 60, 0.5); }
 
 .toast {
     position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
@@ -971,22 +875,6 @@ body {
         justify-content: center;
     }
     .app { max-width: 100%; }
-
-    #modal-notify .modal {
-        background-position: center top;
-        background-size: 120% auto;
-        padding: 30px 20px;
-    }
-    #modal-notify form {
-        margin-top: 200px;
-        padding: 15px;
-        background: rgba(5, 5, 5, 0.6);
-        backdrop-filter: blur(4px);
-        border-radius: 8px;
-    }
-    #modal-notify .modal-title {
-        margin-top: 10px;
-    }
 
     #modal-info .modal,
     #modal-bot .modal {
