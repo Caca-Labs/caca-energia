@@ -2,8 +2,8 @@ const API_BASE = 'https://carover0.xyz/api/tron/caca';
 
 let selectedEnergy = 65000;
 let selectedPrice = 3.0;
-let formToken = null;
 
+// --- Ranking SR ---
 async function fetchSrRanking() {
     try {
         const res = await fetch(
@@ -24,6 +24,37 @@ async function fetchSrRanking() {
     }
 }
 
+// --- Modal ---
+function openModal(type) {
+    const el = document.getElementById('modal-' + type);
+    if (!el) return;
+    el.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    if (type === 'sr') {
+        const wrapper = document.getElementById('sr-ranking');
+        const valueEl = document.getElementById('sr-ranking-value');
+        wrapper.hidden = false;
+        valueEl.textContent = '…';
+
+        fetchSrRanking().then(rank => {
+            if (rank !== null) {
+                valueEl.textContent = '#' + rank;
+            } else {
+                wrapper.hidden = true;
+            }
+        });
+    }
+}
+
+function closeModal(type) {
+    const el = document.getElementById('modal-' + type);
+    if (!el) return;
+    el.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// --- Stock ---
 async function fetchStock() {
     const panel = document.getElementById('avail-panel');
     const valEl = document.getElementById('avail-value');
@@ -85,121 +116,3 @@ function showToast(msg) {
     el.classList.add('show');
     setTimeout(() => el.classList.remove('show'), 2500);
 }
-
-function openModal(type) {
-    document.getElementById('modal-' + type).classList.add('active');
-    document.body.style.overflow = 'hidden';
-
-    if (type === 'notify') {
-        formToken = null;
-        fetch(`${API_BASE}/token.php`, {
-            method: 'POST',
-            credentials: 'include'
-        })
-            .then(r => r.json())
-            .then(d => { if (d.ok) formToken = d.token; })
-            .catch(() => {});
-    }
-
-    if (type === 'sr') {
-        const wrapper = document.getElementById('sr-ranking');
-        const valueEl = document.getElementById('sr-ranking-value');
-
-        if (!wrapper || !valueEl) return;
-
-        wrapper.hidden = false;
-        valueEl.textContent = '…';
-
-        fetchSrRanking().then(rank => {
-            if (rank !== null) {
-                valueEl.textContent = '#' + rank;
-            } else {
-                wrapper.hidden = true;
-            }
-        });
-    }
-}
-
-function closeModal(type) {
-    document.getElementById('modal-' + type).classList.remove('active');
-    document.body.style.overflow = '';
-}
-
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', function (e) {
-        if (e.target === this) {
-            closeModal(this.id.replace('modal-', ''));
-        }
-    });
-});
-
-document.getElementById('energy-order-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('btn-send-order');
-    const feedback = document.getElementById('order-feedback');
-
-    if (!formToken) {
-        feedback.className = 'feedback-msg error';
-        feedback.innerHTML = t('notify.token_missing');
-        return;
-    }
-
-    const wallet = document.getElementById('order-wallet').value.trim();
-    const txid = document.getElementById('order-txid').value.trim();
-    const contact = document.getElementById('order-contact').value.trim();
-
-    if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(wallet)) {
-        feedback.className = 'feedback-msg error';
-        feedback.innerHTML = t('notify.bad_wallet');
-        return;
-    }
-    if (!/^[a-fA-F0-9]{64}$/.test(txid)) {
-        feedback.className = 'feedback-msg error';
-        feedback.innerHTML = t('notify.bad_txid');
-        return;
-    }
-    if (contact.length < 3) {
-        feedback.className = 'feedback-msg error';
-        feedback.innerHTML = t('notify.bad_contact');
-        return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = t('notify.submit_sending');
-    feedback.className = 'feedback-msg';
-    feedback.innerHTML = '';
-
-    const payload = {
-        wallet: wallet,
-        tier: selectedEnergy,
-        txid: txid,
-        contact: contact,
-        token: formToken
-    };
-
-    try {
-        const res = await fetch(`${API_BASE}/venta.php`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (data.ok) {
-            feedback.className = 'feedback-msg success';
-            feedback.innerHTML = t('notify.success');
-            document.getElementById('energy-order-form').reset();
-            formToken = null;
-        } else {
-            feedback.className = 'feedback-msg error';
-            feedback.innerHTML = `❌ ${data.error || t('notify.unknown_error')}`;
-        }
-    } catch (err) {
-        feedback.className = 'feedback-msg error';
-        feedback.innerHTML = t('notify.conn_error');
-    } finally {
-        btn.disabled = false;
-        btn.textContent = t('notify.submit');
-    }
-});
