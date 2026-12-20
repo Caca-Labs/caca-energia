@@ -50,7 +50,7 @@ const TRANSLATIONS = {
         "info.h1": "¿QUÉ ES CACA-ENERGIA?",
         "info.p1": "<strong>CACA-ENERGIA</strong> es mi proyecto independiente dentro del ecosistema TRON. Me dedico a comprar y vender energía, aprovechando las oportunidades que ofrece el mercado de recursos de la red.",
         "info.p2": "No es solamente un bot. Es un negocio independiente enfocado en la comercialización de energía TRON, con operaciones reales y una infraestructura propia.",
-        "info.p3": "Mi objetivo es aprovechar las oportunidades del mercado energético de TRON, poner recursos en circulación y generar rentabilidad mediante actividad comercial dentro de la red.",
+        "info.p3": "Mi objetivo es aprovechar las oportunidades del mercado de recursos de TRON, poner recursos en circulación y generar rentabilidad mediante actividad comercial dentro de la red.",
         "info.h2": "¿POR QUÉ CACA?",
         "info.p4": "La historia del nombre es bastante menos sofisticada que la tecnología que hay detrás.",
         "info.p5": "Tengo una costumbre: cuando necesito ponerle un nombre rápido a algo y no quiero perder tiempo buscando algo original, complicado o demasiado pretencioso, termina llamándose CACA.",
@@ -60,14 +60,17 @@ const TRANSLATIONS = {
         "info.p9": "Así nació CACA-ENERGIA.",
         "info.p10": "No hay una estrategia de branding detrás, ni un acrónimo misterioso, ni una explicación técnica escondida. Simplemente necesitaba un nombre y CACA estaba disponible en mi cabeza.",
         "info.p11": "A veces, la mejor decisión es no complicar lo que no necesita complicaciones.",
-        "info.h3": "¿QUÉ HAGO EXACTAMENTE?",
-        "info.li1": "<strong>Compro energía:</strong> Adquiero energía TRON de usuarios y proveedores que tienen recursos disponibles y quieren convertirlos en liquidez.",
-        "info.li2": "<strong>Vendo energía:</strong> Ofrezco energía TRON a usuarios que necesitan recursos para realizar transacciones en la red.",
-        "info.li3": "<strong>Desarrollo mi propio negocio:</strong> Aprovecho las condiciones del mercado, administro mis recursos y busco oportunidades comerciales que permitan mantener y hacer crecer la actividad.",
-        "info.h4": "¿QUÉ ME DIFERENCIA?",
+        // ❌ Eliminado: "info.h3" (¿QUÉ HAGO EXACTAMENTE?)
+        // ❌ Eliminado: "info.li1", "info.li2", "info.li3"
+        "info.h3": "¿QUÉ ME DIFERENCIA?", // 🔄 Antes era info.h4
         "info.p12": "No pretendo construir otra startup con palabras grandilocuentes, promesas de revolución financiera y presentaciones corporativas.",
         "info.p13": "Trabajo de manera independiente, utilizo infraestructura y herramientas propias y busco oportunidades comerciales concretas dentro de TRON.",
         "info.p14": "No necesito ser TRON maxi para operar en TRON. Me interesa entender cómo funciona la red, aprovechar sus recursos y convertir ese conocimiento en un negocio sostenible.",
+        "info.p15": "Creo en la competencia, en compartir conocimientos y en el desarrollo abierto dentro del ecosistema blockchain. Pero también creo en el valor del trabajo propio.",
+        "info.p16": "Compartir conocimiento no significa regalar el trabajo ajeno. Colaborar no significa renunciar a la autonomía sobre lo que uno desarrolla, ni implica que el acceso a herramientas, infraestructura o experiencia sea una autorización ilimitada para reproducir el trabajo de otros.",
+        "info.p17": "Respeto a quienes construyen sus propias herramientas, desarrollan sus negocios y buscan oportunidades dentro del mismo mercado. No necesito que otros dejen de competir para que mi proyecto tenga valor.",
+        "info.p18": "Cada persona es libre de desarrollar su propio camino, establecer sus condiciones comerciales y tomar sus propias decisiones. Yo también.",
+        "info.p19": "CACA-ENERGIA es un proyecto independiente. Mi infraestructura, mis herramientas, mi modelo comercial y las decisiones que tomo para desarrollarlo forman parte de un trabajo propio que construyo con autonomía.",
         "info.quote": "CACA-ENERGIA: una marca deliberadamente absurda para un negocio que opera con recursos reales, liquidez y rentabilidad.",
 
         "sr.title": "¡HORA DE VOTAR!",
@@ -139,7 +142,7 @@ const TRANSLATIONS = {
         "info.h1": "WHAT IS CACA-ENERGIA?",
         "info.p1": "<strong>CACA-ENERGIA</strong> is my independent project within the TRON ecosystem. I buy and sell energy, taking advantage of the opportunities offered by the network's resource market.",
         "info.p2": "It's not just a bot. It's an independent business focused on TRON energy trading, with real operations and its own infrastructure.",
-        "info.p3": "My goal is to seize opportunities in the TRON energy market, put resources into circulation and generate profitability through commercial activity on the network.",
+        "info.p3": "My goal is to seize opportunities in the TRON resource market, put resources into circulation and generate profitability through commercial activity on the network.",
         "info.h2": "WHY CACA?",
         "info.p4": "The story behind the name is far less sophisticated than the technology behind it.",
         "info.p5": "I have a habit: when I need to name something quickly and don't want to waste time looking for something original, complicated or too pretentious, it ends up being called CACA.",
@@ -149,14 +152,17 @@ const TRANSLATIONS = {
         "info.p9": "That's how CACA-ENERGIA was born.",
         "info.p10": "There's no branding strategy behind it, no mysterious acronym, no hidden technical explanation. I just needed a name and CACA was available in my head.",
         "info.p11": "Sometimes the best decision is not to complicate what doesn't need complicating.",
-        "info.h3": "WHAT DO I DO EXACTLY?",
-        "info.li1": "<strong>I buy energy:</strong> I acquire TRON energy from users and providers who have available resources and want to turn them into liquidity.",
-        "info.li2": "<strong>I sell energy:</strong> I offer TRON energy to users who need resources to make transactions on the network.",
-        "info.li3": "<strong>I run my own business:</strong> I take advantage of market conditions, manage my resources and look for commercial opportunities that allow me to sustain and grow the activity.",
-        "info.h4": "WHAT SETS ME APART?",
+        // ❌ Eliminado: "info.h3" (WHAT DO I DO EXACTLY?)
+        // ❌ Eliminado: "info.li1", "info.li2", "info.li3"
+        "info.h3": "WHAT SETS ME APART?", // 🔄 Antes era info.h4
         "info.p12": "I don't intend to build another startup with grandiloquent words, promises of financial revolution and corporate presentations.",
         "info.p13": "I work independently, use my own infrastructure and tools, and look for concrete commercial opportunities within TRON.",
         "info.p14": "I don't need to be a TRON maxi to operate on TRON. I'm interested in understanding how the network works, leveraging its resources and turning that knowledge into a sustainable business.",
+        "info.p15": "I believe in competition, in sharing knowledge and in open development within the blockchain ecosystem. But I also believe in the value of one's own work.",
+        "info.p16": "Sharing knowledge does not mean giving away someone else's work. Collaborating does not mean giving up autonomy over what one develops, nor does it imply that access to tools, infrastructure or experience is unlimited authorization to reproduce the work of others.",
+        "info.p17": "I respect those who build their own tools, develop their businesses and look for opportunities within the same market. I don't need others to stop competing for my project to have value.",
+        "info.p18": "Everyone is free to develop their own path, set their own commercial terms and make their own decisions. So am I.",
+        "info.p19": "CACA-ENERGIA is an independent project. My infrastructure, my tools, my business model and the decisions I make to develop it are part of my own work that I build with autonomy.",
         "info.quote": "CACA-ENERGIA: a deliberately absurd brand for a business that operates with real resources, liquidity and profitability.",
 
         "sr.title": "TIME TO VOTE!",
