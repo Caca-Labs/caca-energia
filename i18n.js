@@ -88,7 +88,21 @@ const TRANSLATIONS = {
         "bot.li2": "<strong style=\"color: #0088cc;\">Automático:</strong> La energía se delega al instante.",
         "bot.li3": "<strong style=\"color: #0088cc;\">Seguro:</strong> Misma validación on-chain que la web.",
         "bot.li4": "<strong style=\"color: #0088cc;\">Siempre disponible:</strong> 24/7.",
-        "bot.cta": "🤖 Abrir Bot en Telegram"
+        "bot.cta": "🤖 Abrir Bot en Telegram",
+        "btn.check": "☢️ Verificar dirección TRON",
+        "check.title": "☢️ VERIFICAR DIRECCIÓN TRON",
+        "check.desc": "Aca no se entierra nada: las direcciones bloqueadas por Tether son <strong style=\"color:#39ff14;\">desecho tóxico</strong>. Antes de hacer un envío, verifica siempre que tu contraparte no este en la blacklist de USDT en TRON. Consulta en vivo vía TronGrid y te muestra el saldo retenido. <strong style=\"color:#39ff14;\">Ejemplo: TGjQdhgd66Frj95yRgbeKEaTAX2jxPFnRR</strong>",
+        "check.placeholder": "T...",
+        "check.btn": "Verificar",
+        "check.loading": "Consultando TronGrid…",
+        "check.status_blocked": "BLOQUEADA",
+        "check.status_clean": "LIMPIA",
+        "check.label_status": "Estado USDT:",
+        "check.label_balance": "Saldo USDT:",
+        "check.view_explorer": "Ver en Texplorer ↗",
+        "check.error_invalid": "Dirección TRON inválida (debe empezar con T y tener 34 caracteres).",
+        "check.error_response": "Respuesta inválida de TronGrid",
+        "check.error_prefix": "Error:"
     },
 
     en: {
@@ -180,7 +194,21 @@ const TRANSLATIONS = {
         "bot.li2": "<strong style=\"color: #0088cc;\">Automatic:</strong> Energy is delegated instantly.",
         "bot.li3": "<strong style=\"color: #0088cc;\">Secure:</strong> Same on-chain validation as the website.",
         "bot.li4": "<strong style=\"color: #0088cc;\">Always available:</strong> 24/7.",
-        "bot.cta": "🤖 Open Bot on Telegram"
+        "bot.cta": "🤖 Open Bot on Telegram",
+        "btn.check": "☢️ Check TRON address",
+        "check.title": "☢️ CHECK TRON ADDRESS",
+        "check.desc": "Nothing is buried here: addresses blocked by Tether are <strong style=\"color:#39ff14;\">toxic waste</strong>. Before sending, always verify that your counterparty is not on the USDT blacklist on TRON. Live query via TronGrid showing the retained balance. <strong style=\"color:#39ff14;\">Example: TGjQdhgd66Frj95yRgbeKEaTAX2jxPFnRR</strong>",
+        "check.placeholder": "T...",
+        "check.btn": "Check",
+        "check.loading": "Querying TronGrid…",
+        "check.status_blocked": "BLOCKED",
+        "check.status_clean": "CLEAN",
+        "check.label_status": "USDT Status:",
+        "check.label_balance": "USDT Balance:",
+        "check.view_explorer": "View on Texplorer ↗",
+        "check.error_invalid": "Invalid TRON address (must start with T and be 34 characters).",
+        "check.error_response": "Invalid response from TronGrid",
+        "check.error_prefix": "Error:"
     }
 };
 
