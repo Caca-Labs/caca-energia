@@ -46,11 +46,12 @@ const TRANSLATIONS = {
         "tools.t3_desc": "Analiza si una dirección de TRON está bloqueada por Tether. Verifica el estado antes de mover fondos.",
         "tools.t3_btn": "ABRIR CEMENTERIO",
 
-        "info.title": "MANIFIESTO",
+        "info.title": "¿QUÉ ES LA ENERGÍA EN LA RED TRON?",
+        "info.intro": "En la red TRON, la energía es un recurso que se consume al ejecutar contratos inteligentes y transacciones. Se obtiene congelando TRX (staking) o alquilándola en el mercado. CACA-ENERGIA vende energía a quienes la necesitan para operar en la red. Si no tenés energía, pagás fee; alquilando podés ahorrar hasta 60% de ese fee.",
         "info.h1": "¿QUÉ ES CACA-ENERGIA?",
-        "info.p1": "<strong>CACA-ENERGIA</strong> es mi proyecto independiente dentro del ecosistema TRON. Me dedico a comprar y vender energía, aprovechando las oportunidades que ofrece el mercado de recursos de la red.",
-        "info.p2": "No es solamente un bot. Es un negocio independiente enfocado en la comercialización de energía TRON, con operaciones reales y una infraestructura propia.",
-        "info.p3": "Mi objetivo es aprovechar las oportunidades del mercado de recursos de TRON, poner recursos en circulación y generar rentabilidad mediante actividad comercial dentro de la red.",
+        "info.p1": "<strong>CACA-ENERGIA</strong> es mi proyecto independiente dentro del ecosistema TRON. Me dedico a vender energía, aprovechando las oportunidades que ofrece el mercado de recursos de la red.",
+        "info.p2": "No es solamente una página + un bot. Es un negocio independiente enfocado en la comercialización de energía TRON, con operaciones reales y una infraestructura propia.",
+        "info.p3": "Mi objetivo es poner recursos en circulación y generar rentabilidad mediante actividad comercial dentro de la red.",
         "info.h2": "¿POR QUÉ CACA?",
         "info.p4": "La historia del nombre es bastante menos sofisticada que la tecnología que hay detrás.",
         "info.p5": "Tengo una costumbre: cuando necesito ponerle un nombre rápido a algo y no quiero perder tiempo buscando algo original, complicado o demasiado pretencioso, termina llamándose CACA.",
@@ -60,9 +61,7 @@ const TRANSLATIONS = {
         "info.p9": "Así nació CACA-ENERGIA.",
         "info.p10": "No hay una estrategia de branding detrás, ni un acrónimo misterioso, ni una explicación técnica escondida. Simplemente necesitaba un nombre y CACA estaba disponible en mi cabeza.",
         "info.p11": "A veces, la mejor decisión es no complicar lo que no necesita complicaciones.",
-        // ❌ Eliminado: "info.h3" (¿QUÉ HAGO EXACTAMENTE?)
-        // ❌ Eliminado: "info.li1", "info.li2", "info.li3"
-        "info.h3": "¿QUÉ ME DIFERENCIA?", // 🔄 Antes era info.h4
+        "info.h3": "¿QUÉ ME DIFERENCIA?",
         "info.p12": "No pretendo construir otra startup con palabras grandilocuentes, promesas de revolución financiera y presentaciones corporativas.",
         "info.p13": "Trabajo de manera independiente, utilizo infraestructura y herramientas propias y busco oportunidades comerciales concretas dentro de TRON.",
         "info.p14": "No necesito ser TRON maxi para operar en TRON. Me interesa entender cómo funciona la red, aprovechar sus recursos y convertir ese conocimiento en un negocio sostenible.",
@@ -152,11 +151,12 @@ const TRANSLATIONS = {
         "tools.t3_desc": "Checks if a TRON address is blocked by Tether. Verify status before moving funds.",
         "tools.t3_btn": "OPEN GRAVEYARD",
 
-        "info.title": "MANIFESTO",
+        "info.title": "WHAT IS ENERGY ON THE TRON NETWORK?",
+        "info.intro": "On the TRON network, energy is a resource consumed when executing smart contracts and transactions. It is obtained by freezing TRX (staking) or renting it on the market. CACA-ENERGIA sells energy to those who need it to operate on the network. If you have no energy, you pay a fee; by renting, you can save up to 60% of that fee.",
         "info.h1": "WHAT IS CACA-ENERGIA?",
-        "info.p1": "<strong>CACA-ENERGIA</strong> is my independent project within the TRON ecosystem. I buy and sell energy, taking advantage of the opportunities offered by the network's resource market.",
-        "info.p2": "It's not just a bot. It's an independent business focused on TRON energy trading, with real operations and its own infrastructure.",
-        "info.p3": "My goal is to seize opportunities in the TRON resource market, put resources into circulation and generate profitability through commercial activity on the network.",
+        "info.p1": "<strong>CACA-ENERGIA</strong> is my independent project within the TRON ecosystem. I sell energy, taking advantage of the opportunities offered by the network's resource market.",
+        "info.p2": "It's not just a website + a bot. It's an independent business focused on TRON energy trading, with real operations and its own infrastructure.",
+        "info.p3": "My goal is to put resources into circulation and generate profitability through commercial activity on the network.",
         "info.h2": "WHY CACA?",
         "info.p4": "The story behind the name is far less sophisticated than the technology behind it.",
         "info.p5": "I have a habit: when I need to name something quickly and don't want to waste time looking for something original, complicated or too pretentious, it ends up being called CACA.",
@@ -166,9 +166,7 @@ const TRANSLATIONS = {
         "info.p9": "That's how CACA-ENERGIA was born.",
         "info.p10": "There's no branding strategy behind it, no mysterious acronym, no hidden technical explanation. I just needed a name and CACA was available in my head.",
         "info.p11": "Sometimes the best decision is not to complicate what doesn't need complicating.",
-        // ❌ Eliminado: "info.h3" (WHAT DO I DO EXACTLY?)
-        // ❌ Eliminado: "info.li1", "info.li2", "info.li3"
-        "info.h3": "WHAT SETS ME APART?", // 🔄 Antes era info.h4
+        "info.h3": "WHAT SETS ME APART?",
         "info.p12": "I don't intend to build another startup with grandiloquent words, promises of financial revolution and corporate presentations.",
         "info.p13": "I work independently, use my own infrastructure and tools, and look for concrete commercial opportunities within TRON.",
         "info.p14": "I don't need to be a TRON maxi to operate on TRON. I'm interested in understanding how the network works, leveraging its resources and turning that knowledge into a sustainable business.",
