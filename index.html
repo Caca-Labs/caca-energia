@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="assets/tron-favicon.ico">
+    <link rel="icon" type="image/png" href="assets/tron2.png">
+    <title>238 · ENERGÍA SIN LÍMITES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="lang-switch" id="lang-switch">
+        <button data-lang="es" class="active">ES</button>
+        <button data-lang="en">EN</button>
+    </div>
+
+    <div class="app">
+        <div class="card">
+
+            <div class="availability-panel" id="avail-panel">
+                <div class="avail-label">
+                    <div class="avail-dot"></div>
+                    <span data-i18n="avail.label">DISPONIBLE</span>
+                </div>
+                <div class="avail-value" id="avail-value">Consultando...</div>
+            </div>
+
+            <div class="card-header">
+                <h1 data-i18n="header.title">COMPRAR ENERGÍA TRON</h1>
+                <p data-i18n-html="header.subtitle">Envía el monto exacto a la dirección.<br>La energía se envía automáticamente a tu wallet.</p>
+            </div>
+
+            <div class="selector-section">
+                <span class="selector-label" data-i18n="step1.label">1. Selecciona el paquete:</span>
+                <div class="energy-options">
+                    <button class="energy-btn active" onclick="selectEnergy(65000, 3.0, this)">
+                        <span data-i18n="step1.pkg65">65K ENERGY → 15 min</span><br>
+                        <span style="font-size:11px;color:#aaa;" data-i18n="step1.price_3">(3 TRX)</span>
+                    </button>
+                    <button class="energy-btn" onclick="selectEnergy(131000, 6.0, this)">
+                        <span data-i18n="step1.pkg131">131K ENERGY → 15 min</span><br>
+                        <span style="font-size:11px;color:#aaa;" data-i18n="step1.price_6">(6 TRX)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="selector-label" style="margin-bottom:10px;" data-i18n-html="step2.label">2. Envía <span id="display-price" style="color:var(--toxic-green); font-size:14px;">3 TRX</span> desde la wallet que quiere recibir la energía:</div>
+
+            <div class="payment-box">
+                <div class="qr-container">
+                    <img src="assets/qr.png" alt="QR de pago">
+                </div>
+                <div class="address-info">
+                    <div class="address-label" data-i18n="step2.deposit_label">DIRECCIÓN DE DEPÓSITO</div>
+                    <div class="address-text" onclick="copyAddress()">
+                        TW5qSKi495QJRQWz8UBNWdgLkUQgiHd3KD
+                    </div>
+                    <button class="btn-copy" onclick="copyAddress()" data-i18n="step2.copy">Copiar Dirección</button>
+                </div>
+            </div>
+
+<div class="button-group">
+<button class="btn-action btn-bot" onclick="openModal('bot')" data-i18n="btn.bot">🤖 Bot</button>
+<button class="btn-action btn-info" onclick="openModal('info')" data-i18n="btn.info">¿Qué es 238?</button>
+<button class="btn-vender" onclick="openModal('compra')" data-i18n="btn.vender" style="display:none;">⚡ Vender energía</button>
+<button class="btn-action btn-sr" onclick="openModal('sr')" data-i18n="btn.sr">Super Representante</button>
+<button class="btn-action btn-dark" onclick="openModal('check')" data-i18n="btn.check" style="
+  border: 1px solid #39ff14;
+  background: #0b1a0b;
+  color: #39ff14;
+  text-shadow: 0 0 8px rgba(57,255,20,0.5);
+  box-shadow: 0 0 14px rgba(57,255,20,0.25);
+">☢️ Verificar dirección TRON</button>
+
+</div>
+
+    </div>
+
+    <a href="https://t.me/Cvg_1995" target="_blank" class="btn-sos-floating" title="Soporte 24/7">
+        🛟
+    </a>
+
+    <div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal-info">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal('info')">✕</button>
+
+        <div class="info-content">
+            <div class="modal-title" style="border:none; margin-bottom:20px; text-align:left; padding:0; font-size:22px;" data-i18n="info.title">¿QUÉ ES LA ENERGÍA EN LA RED TRON?</div>
+
+            <p data-i18n-html="info.intro">En la red TRON, la energía es un recurso que se consume al ejecutar contratos inteligentes y transacciones. Se obtiene congelando TRX (staking) o alquilándola en el mercado. 238 vende energía a quienes la necesitan para operar en la red. Si no tenes energia, pagas fee, alquilando podes ahorrar hasta 60% de ese fee</p>
+
+            <h3 data-i18n="info.h1">¿QUÉ ES 238?</h3>
+            <p data-i18n-html="info.p1"><strong>238</strong> es mi proyecto independiente dentro del ecosistema TRON. Me dedico a vender energía, aprovechando las oportunidades que ofrece el mercado de recursos de la red.</p>
+            <p data-i18n-html="info.p2">No es solamente una pagina + un bot. Es un negocio independiente enfocado en la comercialización de energía TRON, con operaciones reales y una infraestructura propia.</p>
+            <p data-i18n-html="info.p3">Mi objetivo es poner recursos en circulación y generar rentabilidad mediante actividad comercial dentro de la red.</p>
+
+            <h3 data-i18n="info.h2">¿POR QUÉ 238?</h3>
+            <p data-i18n-html="info.p4">238 es el número atómico del uranio-238, un isótopo asociado a la energía nuclear. La energía es el negocio, y el número le da al nombre una identidad visual y conceptual clara: energía nuclear, radiactividad, infraestructura TRON.</p>
+            <p data-i18n-html="info.p10">No hay una estrategia de branding complicada detrás, ni un acrónimo misterioso, ni una explicación técnica escondida. Simplemente necesitaba un nombre y 238 tiene sentido con la energía.</p>
+            <p data-i18n-html="info.p11">A veces, la mejor decisión es no complicar lo que no necesita complicaciones.</p>
+
+        </div>
+    </div>
+</div>
+
+    <div class="modal-overlay" id="modal-sr">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('sr')">✕</button>
+
+            <div class="sr-text-container">
+                <h2 class="sr-title" data-i18n="sr.title">¡HORA DE VOTAR!</h2>
+                <p class="sr-subtitle" data-i18n-html="sr.subtitle">Vota por <strong>BRUTUS</strong> como Super Representante.</p>
+
+<div class="sr-position" id="sr-ranking" hidden>
+    <span>Posición actual:</span>
+    <strong id="sr-ranking-value">…</strong>
+</div><div><br></div>
+
+                <ul class="sr-instructions">
+                    <li data-i18n-html="sr.li1">Abrí <strong>TronScan.org</strong> y conecta tu billetera.</li>
+                    <li data-i18n-html="sr.li2">Stakea TRX para obtener <strong>TP (Tron Power)</strong>.</li>
+                    <li data-i18n-html="sr.li3">Busca <strong>Brutus</strong> en la lista de SR y dale tus votos.</li>
+                    <li data-i18n-html="sr.li4">Un voto menos para las mascotas de Sun es un voto para mejorar la red.</li>
+                </ul>
+
+                <a href="https://tronscan.org/#/sr/votes" target="_blank" class="btn-vote-action" data-i18n="sr.vote">
+                    ⚡ VOTAR AHORA
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-bot">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('bot')">✕</button>
+
+            <div class="info-content">
+                <div class="modal-title" style="border:none; margin-bottom:20px; text-align:left; padding:0; font-size:22px; color: #0088cc; text-shadow: 0 0 10px rgba(0, 136, 204, 0.5);" data-i18n="bot.title">
+                    238 BOT
+                </div>
+
+                <h3 style="border-left-color: #0088cc; text-shadow: 0 0 10px rgba(0, 136, 204, 0.8);" data-i18n="bot.h1">¿Por qué usar el bot?</h3>
+                <p data-i18n-html="bot.p1">El bot de Telegram es la forma más rápida y cómoda de comprar energía. No necesitas abrir el navegador ni recordar direcciones.</p>
+
+                <ul style="margin-top: 20px;">
+                    <li data-i18n-html="bot.li1"><strong style="color: #0088cc;">Rápido:</strong> Todo el proceso en un solo chat.</li>
+                    <li data-i18n-html="bot.li2"><strong style="color: #0088cc;">Automático:</strong> La energía se delega al instante.</li>
+                    <li data-i18n-html="bot.li3"><strong style="color: #0088cc;">Seguro:</strong> Misma validación on-chain que la web.</li>
+                    <li data-i18n-html="bot.li4"><strong style="color: #0088cc;">Siempre disponible:</strong> 24/7.</li>
+                </ul>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <a href="https://t.me/caca_energia_bot" target="_blank" style="display: inline-block; background: #0088cc; color: #fff; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 0 20px rgba(0, 136, 204, 0.4); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'" data-i18n="bot.cta">
+                        🤖 Abrir Bot en Telegram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="modal-overlay" id="modal-compra" hidden>
+    <div class="modal modal-compra-custom">
+        <button class="modal-close" onclick="closeModal('compra')">✕</button>
+
+        <div class="compra-content">
+            <h2 class="compra-title" data-i18n="compra.title">VENDÉ TU ENERGÍA</h2>
+
+            <div class="compra-sub">
+                <p data-i18n-html="compra.p1">Pagamos <strong>15.0 sun</strong> por unidad de energía.<br>
+                Mínimo para operar: <strong>200.000</strong>.<br>
+                Si tenés más, <strong>te compramos toda la energía que puedas delegar</strong>.<br>
+                Pago calculado por <strong>30 minutos</strong> de uso.</p>
+
+                <p class="compra-como" data-i18n-html="compra.p2"><strong>Cómo funciona:</strong><br>
+                - Poné tu wallet TRON.<br>
+                - Analizamos cuánta energía podés delegar.<br>
+                - Te decimos cuánto te pagamos por toda tu energía.<br>
+                - Delegás la energía a nuestra wallet y tocás <strong>Ya realicé la delegación</strong>.</p>
+
+                <p class="compra-nota" data-i18n-html="compra.p3">Tenés <strong>10 minutos</strong> para completar toda la operación.<br>
+                <strong>Importante:</strong> cada wallet puede vender una vez cada 24h.<br>
+                El pago se envía a la misma wallet que pusiste.</p>
+            </div>
+
+            <a href="https://t.me/tronenergyp2p_bot" target="_blank" class="btn-abrir-bot" data-i18n="compra.btn">
+                🤖 Abrir Bot
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-check">
+  <div class="modal" style="
+    max-width: 1100px;
+    min-height: 620px;
+    background-color: #04060a;
+    background-image:
+      linear-gradient(90deg, #04060a 0%, #04060a 42%, rgba(4,6,10,0.72) 58%, rgba(4,6,10,0.15) 100%),
+      url('assets/bg-desechos.png');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    border: 1px solid #39ff14;
+    box-shadow: 0 0 28px rgba(57,255,20,0.25), inset 0 0 40px rgba(0,0,0,0.9);
+    border-radius: 14px;
+  ">
+    <button class="modal-close" onclick="closeModal('check')" style="
+      border-color: #39ff14;
+      color: #39ff14;
+      background: #04060a;
+    ">✕</button>
+
+    <div class="info-content" style="max-width: 58%; position: relative; z-index: 2;">
+
+      <div class="modal-title" data-i18n="check.title" style="
+        border:none;
+        margin-bottom:14px;
+        text-align:left;
+        padding:0;
+        font-size:20px;
+        color:#39ff14;
+        text-shadow:0 0 10px rgba(57,255,20,0.5);
+        letter-spacing:0.5px;
+      ">☢️ VERIFICAR DIRECCIÓN TRON</div>
+
+      <p data-i18n-html="check.desc" style="font-size:12px; color:#cbd5e1; margin-bottom:14px; line-height:1.6;">
+        Aca no se entierra nada: las direcciones bloqueadas por Tether son
+        <strong style="color:#39ff14;">desecho tóxico</strong>. Antes de hacer un envío,
+        verifica siempre que tu contraparte no este en la blacklist de USDT en TRON.
+        Consulta en vivo vía TronGrid y te muestra el saldo retenido.
+        <strong style="color:#39ff14;">Ejemplo: TGjQdhgd66Frj95yRgbeKEaTAX2jxPFnRR</strong>
+      </p>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <input id="checkAddrInput" type="text" data-i18n-placeholder="check.placeholder" placeholder="T..." autocomplete="off" spellcheck="false"
+          style="
+            flex:1; min-width:200px;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #2f5d2f;
+            background:#04060a;
+            color:#e2e8f0;
+            font-family:'Lucida Console',monospace;
+            font-size:13px;
+            outline:none;
+            box-shadow: inset 0 0 8px rgba(57,255,20,0.08);
+          ">
+        <button id="checkAddrBtn" data-i18n="check.btn"
+          style="
+            padding:12px 20px;
+            border-radius:8px;
+            border:1px solid #39ff14;
+            background:#0b1a0b;
+            color:#39ff14;
+            font-family:'Lucida Console',monospace;
+            font-size:13px;
+            font-weight:600;
+            cursor:pointer;
+            text-shadow: 0 0 8px rgba(57,255,20,0.4);
+          ">Verificar</button>
+      </div>
+
+      <div id="checkAddrResult" style="font-size:13px; color:#94a3b8; min-height:24px;"></div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+const TRON_RPC = 'https://api.trongrid.io';
+const USDT_TRON_CONTRACT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
+
+const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function base58ToBytes(str) {
+  const bytes = [0];
+  for (let i = 0; i < str.length; i++) {
+    const value = BASE58_ALPHABET.indexOf(str[i]);
+    let carry = value;
+    for (let j = 0; j < bytes.length; j++) { carry += bytes[j] * 58; bytes[j] = carry & 0xff; carry >>= 8; }
+    while (carry > 0) { bytes.push(carry & 0xff); carry >>= 8; }
+  }
+  for (let i = 0; i < str.length && str[i] === '1'; i++) bytes.push(0);
+  return bytes.reverse();
+}
+
+async function checkTronAddress(address) {
+  if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(address)) {
+    throw new Error(t('check.error_invalid'));
+  }
+  const bytes = base58ToBytes(address);
+  const hex20 = bytes.slice(1, 21).map(b => b.toString(16).padStart(2, '0')).join('');
+  const paddedParam = '000000000000000000000000' + hex20;
+
+  const reqBlacklist = {
+    owner_address: USDT_TRON_CONTRACT,
+    contract_address: USDT_TRON_CONTRACT,
+    function_selector: 'isBlackListed(address)',
+    parameter: paddedParam,
+    visible: true
+  };
+  const resBlacklist = await fetch(`${TRON_RPC}/wallet/triggerconstantcontract`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqBlacklist)
+  });
+  const jsonBlacklist = await resBlacklist.json();
+  if (!jsonBlacklist.constant_result || !jsonBlacklist.constant_result[0]) {
+    throw new Error(t('check.error_response'));
+  }
+  const isBlocked = jsonBlacklist.constant_result[0] !== '0'.repeat(64);
+
+  const reqBalance = {
+    owner_address: USDT_TRON_CONTRACT,
+    contract_address: USDT_TRON_CONTRACT,
+    function_selector: 'balanceOf(address)',
+    parameter: paddedParam,
+    visible: true
+  };
+  const resBalance = await fetch(`${TRON_RPC}/wallet/triggerconstantcontract`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqBalance)
+  });
+  const jsonBalance = await resBalance.json();
+  let balance = '—';
+  if (jsonBalance.constant_result && jsonBalance.constant_result[0]) {
+    const raw = BigInt('0x' + jsonBalance.constant_result[0]);
+    const integerPart = raw / BigInt(1000000);
+    const decimalPart = raw % BigInt(1000000);
+    balance = integerPart.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + decimalPart.toString().padStart(6, '0');
+  }
+  return { isBlocked, balance };
+}
+
+const checkAddrBtn = document.getElementById('checkAddrBtn');
+const checkAddrInput = document.getElementById('checkAddrInput');
+const checkAddrResult = document.getElementById('checkAddrResult');
+
+async function runTronCheck() {
+  const addr = checkAddrInput.value.trim();
+  if (!addr) return;
+  checkAddrBtn.disabled = true;
+  checkAddrResult.innerHTML = `<span style="color:#39ff14;">${t('check.loading')}</span>`;
+  try {
+    const r = await checkTronAddress(addr);
+
+    const icon = r.isBlocked ? '☢️' : '🍀';
+    const status = r.isBlocked
+      ? `<span style="color:#39ff14; font-weight:700; text-shadow:0 0 8px #39ff14;">${t('check.status_blocked')}</span>`
+      : `<span style="color:#7dd3fc; font-weight:600;">${t('check.status_clean')}</span>`;
+
+    const boxStyle = r.isBlocked
+      ? 'background:rgba(8,18,5,0.88); border:1px solid #39ff14; box-shadow:0 0 18px rgba(57,255,20,0.35); border-radius:8px; padding:14px;'
+      : 'background:#04060a; border:1px solid #384861; border-radius:8px; padding:14px;';
+
+    checkAddrResult.innerHTML = `
+      <div style="${boxStyle} display:flex; align-items:center; gap:16px;">
+        <div style="
+          font-size:56px;
+          line-height:1;
+          flex-shrink:0;
+          filter: ${r.isBlocked ? 'drop-shadow(0 0 12px rgba(57,255,20,0.7))' : 'drop-shadow(0 0 10px rgba(125,211,252,0.6))'};
+        ">${icon}</div>
+        <div style="flex:1; min-width:0;">
+          <div style="word-break:break-all; color:${r.isBlocked ? '#39ff14' : '#93c5fd'}; font-size:12px; margin-bottom:6px; font-weight:600;">${addr}</div>
+          <div style="margin-bottom:4px;">${t('check.label_status')} ${status}</div>
+          <div style="margin-bottom:6px;">${t('check.label_balance')} <strong style="color:#e2e8f0;">${r.balance}</strong></div>
+          <div>
+            <a href="https://carover0.github.io/pagina/texplorer#/getaccount/${addr}" target="_blank" rel="noopener"
+               style="color:#7dd3fc;">${t('check.view_explorer')}</a>
+          </div>
+        </div>
+      </div>`;
+  } catch (err) {
+    checkAddrResult.innerHTML = `<span style="color:#f59e0b;">${t('check.error_prefix')} ${err.message}</span>`;
+  } finally {
+    checkAddrBtn.disabled = false;
+  }
+}
+
+checkAddrBtn.addEventListener('click', runTronCheck);
+checkAddrInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runTronCheck(); });
+
+document.getElementById('modal-check').addEventListener('click', function (e) {
+  if (e.target === this) closeModal('check');
+});
+
+
+  function openCompraModal() {
+    var m = document.getElementById("modal-compra");
+    if (m) m.style.display = "flex";
+  }
+  function closeCompraModal() {
+    var m = document.getElementById("modal-compra");
+    if (m) m.style.display = "none";
+  }
+  document.getElementById("modal-compra").addEventListener("click", function (e) {
+    if (e.target === this) closeCompraModal();
+  });
+
+</script>
+
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+
+
+</body>
+</html>
