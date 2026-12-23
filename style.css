@@ -1187,3 +1187,137 @@ body {
     }
     #walletModal .modal-title-big { font-size: 34px; }
 }
+
+
+/* MODALES SR Y VERIFICAR */
+
+@media (max-width: 700px) {
+
+    #modal-sr,
+    #modal-check {
+        padding: 12px;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    #modal-sr .modal {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        max-height: calc(100dvh - 24px);
+        min-height: 0;
+        padding: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: #050505;
+    }
+
+    #modal-sr .modal::before {
+        content: "";
+        display: block;
+        flex: 0 0 200px;
+        width: 100%;
+        background-image: url('assets/sr.png');
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #050505;
+    }
+
+    #modal-sr .sr-text-container {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: #050505;
+    }
+
+    #modal-sr .sr-title {
+        font-size: 22px;
+    }
+
+    #modal-sr .sr-subtitle {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    #modal-sr .sr-instructions {
+        font-size: 13px;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    #modal-sr .btn-vote-action {
+        width: 100%;
+        text-align: center;
+        font-size: 15px;
+    }
+
+
+    #modal-check .modal {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 500px;
+        min-height: 0 !important;
+        height: auto;
+        max-height: calc(100dvh - 24px);
+        padding: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background-color: #04060a;
+        background-image: none !important;
+    }
+
+    #modal-check .modal::before {
+        content: "";
+        display: block;
+        flex: 0 0 200px;
+        width: 100%;
+        background-image: url('assets/bg-desechos.png');
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #04060a;
+    }
+
+    #modal-check .info-content {
+        position: relative !important;
+        width: 100%;
+        max-width: 100% !important;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        overflow: visible;
+        background: #04060a;
+        text-shadow: none;
+    }
+
+    #modal-check .modal-title {
+        font-size: 18px !important;
+    }
+
+    #modal-check #checkAddrInput {
+        min-width: 0 !important;
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    #modal-check #checkAddrBtn {
+        width: 100%;
+    }
+
+    #modal-check #checkAddrResult {
+        overflow-wrap: anywhere;
+    }
+}
